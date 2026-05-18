@@ -356,12 +356,12 @@ function SlideProblem() {
     {
       big: <>1 <span className="italic font-light text-forest-950/75">in</span> 3</>,
       label: 'calls go to voicemail',
-      body: 'During peak hours and after 6 PM — and the caller books with an OTA instead.',
+      body: 'During peak hours and after 6 PM — so the caller books somewhere else, and you pay the commission.',
     },
     {
       big: <>$12<span className="italic font-light text-forest-950/75 text-[0.6em] align-top ml-1">k</span></>,
       label: 'revenue lost / month',
-      body: 'For an average small or mid-sized property. Compounds quickly.',
+      body: 'For an average small or mid-sized property, on the conservative math shown on slide 6. It compounds fast.',
     },
     {
       big: <>2.5<span className="italic font-light text-forest-950/75 text-[0.5em] align-baseline ml-2">hrs</span></>,
