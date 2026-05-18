@@ -8,8 +8,6 @@ import {
   Mail,
   Lock,
   Heart,
-  Play,
-  Pause,
   Shield,
   Zap,
   Headphones,
@@ -25,8 +23,6 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
    operators. Same design tokens as the investor deck; different slide set
    (no market/team/competition/ask; adds trial terms, security
    reassurance, and a direct CTA). */
-
-import { playArvyVoice, stopArvyVoice, VOICES } from './voice';
 
 const MAIN_SLIDES = 9;
 
@@ -337,7 +333,7 @@ function SlideHook() {
             <Check className="w-3 h-3 text-acid-400" /> Live in 5 days
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-ivory-100/25 bg-ivory-50/[0.06] px-3 py-1.5">
-            <Check className="w-3 h-3 text-acid-400" /> 30-day free trial
+            <Check className="w-3 h-3 text-acid-400" /> 14-day free trial
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-ivory-100/25 bg-ivory-50/[0.06] px-3 py-1.5">
             <Check className="w-3 h-3 text-acid-400" /> Cancel anytime
@@ -403,19 +399,6 @@ function SlideProblem() {
 /* ─── Slide 03 — Meet Arvy ────────────────────────────────────────── */
 
 function SlideMeetArvy() {
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const handleHearArvy = () => {
-    if (isSpeaking) {
-      stopArvyVoice();
-      setIsSpeaking(false);
-      return;
-    }
-    playArvyVoice(VOICES.hero, {
-      onStart: () => setIsSpeaking(true),
-      onEnd: () => setIsSpeaking(false),
-    });
-  };
-
   return (
     <Slide tone="warm">
       <div className="relative grid md:grid-cols-[1.15fr_1fr] gap-14 md:gap-20 items-center">
@@ -442,28 +425,6 @@ function SlideMeetArvy() {
               </li>
             ))}
           </ul>
-
-          <button
-            type="button"
-            onClick={handleHearArvy}
-            aria-label={isSpeaking ? 'Stop Arvy' : 'Hear Arvy answer'}
-            className="group inline-flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full border border-forest-950/20 bg-white hover:bg-white transition-colors shadow-[0_10px_30px_-20px_rgba(3,36,30,0.3)]"
-          >
-            <span className="relative grid place-items-center h-10 w-10 rounded-full bg-forest-950 text-ivory-50">
-              {!isSpeaking && (
-                <span className="absolute inset-0 rounded-full bg-forest-950 opacity-30 animate-ping" />
-              )}
-              <span className="relative">
-                {isSpeaking ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-[1px]" />}
-              </span>
-            </span>
-            <span className="text-[15px] font-medium text-forest-950">
-              {isSpeaking ? 'Arvy is speaking…' : 'Hear Arvy answer a call'}
-            </span>
-          </button>
-          <p className="mt-3 text-[12px] text-forest-950/55 italic max-w-[34ch]">
-            Reading this as a PDF? The call on the right is real — press play on the live page to hear it.
-          </p>
         </div>
 
         <div>
@@ -653,7 +614,7 @@ function SlideWhatArvyHandles() {
 
 function SlidePricing() {
   const rows = [
-    { label: 'Free trial', value: '30 days · $0', note: 'No card. Cancel anytime.' },
+    { label: 'Free trial', value: '14 days · $0', note: 'No card. Cancel anytime.' },
     { label: 'Monthly', value: '$1,799 / month', note: 'After the trial, per property' },
     { label: 'Annual', value: '$17,990 / year', note: '2 months free' },
     { label: 'Overage', value: '$1.25 / call', note: 'Beyond 2,000 calls / month' },
@@ -731,12 +692,12 @@ function SlidePilotOnboarding() {
       body: "Kickoff call, your knowledge base, wiring to your booking system, your hotel's voice. Live on your line by day 5 — no card, no upfront cost.",
     },
     {
-      window: 'Days 5–35',
-      title: '30 days free on your real line',
+      window: 'Days 5–19',
+      title: '14 days free on your real line',
       body: 'Arvy answers every call on your forwarding number. You watch every transcript as it happens — at no charge.',
     },
     {
-      window: 'Day 35',
+      window: 'Day 19',
       title: 'Keep it, or cancel',
       body: 'Continue at $1,799/mo, or cancel — no fee, no hassle. Your call.',
     },
@@ -746,9 +707,9 @@ function SlidePilotOnboarding() {
     <Slide tone="warm">
       <div className="relative">
         <SlideNumber n={7} />
-        <Eyebrow>Free for 30 days</Eyebrow>
+        <Eyebrow>Free for 14 days</Eyebrow>
         <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-10 text-balance">
-          Live on your line in 5 days. <em className="italic font-light">Free for the next 30.</em>
+          Live on your line in 5 days. <em className="italic font-light">Free for the next 14.</em>
         </h2>
 
         <div className="mb-10">
@@ -799,7 +760,7 @@ function SlidePilotOnboarding() {
                 The deal
               </div>
               <p className="font-serif text-[18px] md:text-[22px] font-light leading-[1.3] text-ivory-50 text-pretty">
-                No card to start, no setup fee. You pay <Highlight dark>$1,799/mo only if you keep Arvy</Highlight> after the 30 days. Cancel anytime.
+                No card to start, no setup fee. You pay <Highlight dark>$1,799/mo only if you keep Arvy</Highlight> after the 14 days. Cancel anytime.
               </p>
             </div>
           </div>
@@ -860,7 +821,7 @@ function SlideSafeToTry() {
 
         <div className="rounded-3xl bg-forest-950 text-ivory-50 p-7 md:p-8 max-w-3xl mb-6">
           <p className="font-serif text-[18px] md:text-[22px] font-light leading-[1.3] text-ivory-50 text-pretty">
-            <Highlight dark>30 days free. No card, no setup fee, cancel anytime.</Highlight> You risk a forwarded phone line — nothing else.
+            <Highlight dark>14 days free. No card, no setup fee, cancel anytime.</Highlight> You risk a forwarded phone line — nothing else.
           </p>
         </div>
 
@@ -894,7 +855,7 @@ function SlideCTA() {
           {[
             { k: 'What it is', v: "AI that answers your hotel's phone and books rooms, 24/7" },
             { k: 'What it costs', v: '$0 to try, then $1,799 / month if you keep it' },
-            { k: 'How to start', v: '30-day free trial · live in 5 days · cancel anytime' },
+            { k: 'How to start', v: '14-day free trial · live in 5 days · cancel anytime' },
           ].map((c) => (
             <div key={c.k} className="bg-forest-950 p-5">
               <div className="text-[10px] uppercase tracking-[0.22em] text-ivory-100/55 font-medium mb-2">
