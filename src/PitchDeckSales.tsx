@@ -24,7 +24,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
    (no market/team/competition/ask; adds trial terms, security
    reassurance, and a direct CTA). */
 
-const MAIN_SLIDES = 9;
+const MAIN_SLIDES = 8;
 
 export default function PitchDeckSales() {
   const [current, setCurrent] = useState(0);
@@ -72,8 +72,7 @@ export default function PitchDeckSales() {
     SlideHowItPlugsIn,
     SlideWhatArvyHandles,
     SlidePricing,
-    SlidePilotOnboarding,
-    SlideSafeToTry,
+    SlideRiskFree,
     SlideCTA,
   ];
 
@@ -682,24 +681,42 @@ function SlidePricing() {
   );
 }
 
-/* ─── Slide 07 — Free trial & onboarding ─────────────────────────── */
+/* ─── Slide 07 — Risk-free (try it / why it's safe) ──────────────── */
 
-function SlidePilotOnboarding() {
+function SlideRiskFree() {
   const steps = [
     {
       window: 'Days 1–5',
-      title: 'We build Arvy for your property',
-      body: "Kickoff call, your knowledge base, wiring to your booking system, your hotel's voice. Live on your line by day 5 — no card, no upfront cost.",
+      title: 'We build Arvy',
+      body: "Knowledge base, booking-system wiring, your hotel's voice — live by day 5.",
     },
     {
       window: 'Days 5–19',
-      title: '14 days free on your real line',
-      body: 'Arvy answers every call on your forwarding number. You watch every transcript as it happens — at no charge.',
+      title: '14 days free, live',
+      body: 'Arvy answers every call. You watch every transcript. No charge.',
     },
     {
       window: 'Day 19',
       title: 'Keep it, or cancel',
-      body: 'Continue at $1,799/mo, or cancel — no fee, no hassle. Your call.',
+      body: '$1,799/mo if you keep it — or walk, no fee, no hassle.',
+    },
+  ];
+
+  const trust = [
+    {
+      icon: Lock,
+      title: 'Your data stays safe',
+      body: 'Encrypted, never sold — as safe as it is in your booking system.',
+    },
+    {
+      icon: Headphones,
+      title: 'You stay in control',
+      body: 'Own and export every transcript; sensitive calls go to a human.',
+    },
+    {
+      icon: Shield,
+      title: 'Built by operators',
+      body: 'By hotel people, in Cincinnati, for the calls you keep missing.',
     },
   ];
 
@@ -707,60 +724,64 @@ function SlidePilotOnboarding() {
     <Slide tone="warm">
       <div className="relative">
         <SlideNumber n={7} />
-        <Eyebrow>Free for 14 days</Eyebrow>
-        <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-10 text-balance">
-          Live on your line in 5 days. <em className="italic font-light">Free for the next 14.</em>
+        <Eyebrow>Try it risk-free</Eyebrow>
+        <h2 className="font-serif text-[42px] md:text-[58px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-8 text-balance">
+          Live in 5 days. Free for 14. <em className="italic font-light">Nothing to lose.</em>
         </h2>
 
-        <div className="mb-10">
-          <div className="text-[10px] uppercase tracking-[0.22em] text-forest-950/60 font-medium mb-4">
-            Works with your booking system on day one
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <BrandLogo domain="hotelkey.com" name="HotelKey" size="md" />
-            <BrandLogo domain="oracle.com" name="Opera" size="md" />
-            <BrandLogo domain="cloudbeds.com" name="Cloudbeds" size="md" />
-            <BrandLogo domain="mews.com" name="Mews" size="md" />
-            <BrandLogo domain="twilio.com" name="Twilio" size="md" />
-            <BrandLogo domain="stayntouch.com" name="Stayntouch" size="md" />
-          </div>
-          <p className="mt-3 text-[13px] text-forest-950/60 italic">
-            Running something else? Tell us — we'll build the integration for your free trial.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-4 mb-10">
+        <div className="grid md:grid-cols-3 gap-4 mb-6">
           {steps.map((s, i) => (
-            <div key={s.window} className="rounded-2xl bg-white border border-forest-950/10 p-6">
-              <div className="flex items-center justify-between mb-4">
+            <div key={s.window} className="rounded-2xl bg-white border border-forest-950/10 p-5">
+              <div className="flex items-center justify-between mb-3">
                 <div className="font-mono text-[11px] text-forest-900 font-semibold tracking-wider">
                   {s.window}
                 </div>
-                <div className="h-7 w-7 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[11px] tabular-nums">
+                <div className="h-6 w-6 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[10px] tabular-nums">
                   {String(i + 1).padStart(2, '0')}
                 </div>
               </div>
-              <h3 className="font-serif text-[19px] md:text-[20px] font-normal leading-[1.2] text-forest-950 mb-2 text-pretty">
+              <h3 className="font-serif text-[18px] md:text-[19px] font-normal leading-[1.2] text-forest-950 mb-1.5 text-pretty">
                 {s.title}
               </h3>
-              <p className="text-[13px] text-forest-950/70 leading-[1.5] text-pretty">
+              <p className="text-[12px] md:text-[13px] text-forest-950/70 leading-[1.45] text-pretty">
                 {s.body}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="rounded-3xl bg-forest-950 text-ivory-50 p-7 md:p-8 max-w-3xl">
+        <div className="grid md:grid-cols-3 gap-x-6 gap-y-4 mb-8">
+          {trust.map((t) => {
+            const Icon = t.icon;
+            return (
+              <div key={t.title} className="flex items-start gap-3">
+                <div className="h-8 w-8 rounded-full bg-forest-950/[0.05] border border-forest-950/10 grid place-items-center flex-shrink-0">
+                  <Icon className="w-4 h-4 text-forest-900" />
+                </div>
+                <div>
+                  <div className="font-medium text-[14px] text-forest-950 leading-tight mb-0.5">
+                    {t.title}
+                  </div>
+                  <p className="text-[12px] text-forest-950/65 leading-[1.45] text-pretty">
+                    {t.body}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="rounded-3xl bg-forest-950 text-ivory-50 p-6 md:p-7 max-w-4xl">
           <div className="flex items-start gap-4">
             <div className="h-10 w-10 rounded-full bg-acid-400/20 border border-acid-400/40 grid place-items-center flex-shrink-0">
               <Zap className="w-5 h-5 text-acid-400" />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-[0.22em] text-ivory-100/70 font-medium mb-2">
-                The deal
-              </div>
               <p className="font-serif text-[18px] md:text-[22px] font-light leading-[1.3] text-ivory-50 text-pretty">
-                No card to start, no setup fee. You pay <Highlight dark>$1,799/mo only if you keep Arvy</Highlight> after the 14 days. Cancel anytime.
+                <Highlight dark>No card, no setup fee, cancel anytime.</Highlight> You only risk a forwarded phone line — nothing else.
+              </p>
+              <p className="text-[12px] text-ivory-100/55 mt-2">
+                SOC 2 Type I in progress, targeted Q3 2026.
               </p>
             </div>
           </div>
@@ -770,77 +791,14 @@ function SlidePilotOnboarding() {
   );
 }
 
-/* ─── Slide 08 — Safe to try ─────────────────────────────────────── */
-
-function SlideSafeToTry() {
-  const items = [
-    {
-      icon: Lock,
-      title: 'Your data stays safe',
-      body: 'As protected as it already is in your booking system — encrypted in transit and at rest, and never sold.',
-    },
-    {
-      icon: Headphones,
-      title: 'You stay in control',
-      body: 'You own every call transcript and can export them anytime. Sensitive calls — medical, payment disputes — always go to a human.',
-    },
-    {
-      icon: Shield,
-      title: 'Built by operators',
-      body: 'Made by hotel people, in Cincinnati, for the calls hotels keep missing. We sweat the details because we lived them.',
-    },
-  ];
-
-  return (
-    <Slide tone="light">
-      <div className="relative">
-        <SlideNumber n={8} />
-        <Eyebrow>Why it's safe to try</Eyebrow>
-        <h2 className="font-serif text-[44px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-12 text-balance">
-          Nothing to lose <em className="italic font-light">by trying it.</em>
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {items.map((it) => {
-            const Icon = it.icon;
-            return (
-              <div key={it.title} className="rounded-2xl bg-white border border-forest-950/10 p-7">
-                <div className="h-10 w-10 rounded-full bg-forest-950/[0.05] border border-forest-950/10 grid place-items-center mb-5">
-                  <Icon className="w-5 h-5 text-forest-900" />
-                </div>
-                <h3 className="font-serif text-[20px] md:text-[22px] font-normal leading-[1.2] text-forest-950 mb-3">
-                  {it.title}
-                </h3>
-                <p className="text-[13px] md:text-[14px] text-forest-950/70 leading-[1.55] text-pretty">
-                  {it.body}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="rounded-3xl bg-forest-950 text-ivory-50 p-7 md:p-8 max-w-3xl mb-6">
-          <p className="font-serif text-[18px] md:text-[22px] font-light leading-[1.3] text-ivory-50 text-pretty">
-            <Highlight dark>14 days free. No card, no setup fee, cancel anytime.</Highlight> You risk a forwarded phone line — nothing else.
-          </p>
-        </div>
-
-        <p className="text-[13px] text-forest-950/60 italic">
-          SOC 2 Type I in progress, targeted Q3 2026 — stated plainly, not buried.
-        </p>
-      </div>
-    </Slide>
-  );
-}
-
-/* ─── Slide 09 — Ready when you are (CTA) ────────────────────────── */
+/* ─── Slide 08 — Ready when you are (CTA) ────────────────────────── */
 
 function SlideCTA() {
   return (
     <section className="film-grain relative h-full w-full bg-forest-950 text-ivory-50 flex items-start md:items-center overflow-y-auto md:overflow-hidden">
       <div className="warm-wash absolute inset-0 z-[1] opacity-50" />
       <div className="relative z-[3] max-w-6xl mx-auto w-full px-6 md:px-20 py-10 md:py-0 pb-28 md:pb-0">
-        <SlideNumber n={9} dark />
+        <SlideNumber n={8} dark />
         <ArryveMark className="h-8 mb-8 opacity-85" invert />
         <Eyebrow dark>Ready when you are</Eyebrow>
 
