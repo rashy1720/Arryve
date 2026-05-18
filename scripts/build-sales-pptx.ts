@@ -28,7 +28,11 @@ const CHROME =
    13.333in×7.5in widescreen PPTX page (also 16:9) with no distortion. */
 const VW = 1600;
 const VH = 900;
-const SHOT_DIR = path.resolve(process.cwd(), 'output', 'sales-shots');
+const SHOT_DIR = path.resolve(
+  process.cwd(),
+  'output',
+  process.env.SHOT_SUBDIR ?? 'sales-shots',
+);
 
 async function main() {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
@@ -103,7 +107,10 @@ async function main() {
     s.addImage({ path: shot, x: 0, y: 0, w: 13.333, h: 7.5 });
   }
 
-  const outPath = path.resolve(process.cwd(), 'arryve-sales-pitch.pptx');
+  const outPath = path.resolve(
+    process.cwd(),
+    process.env.OUT_PPTX ?? 'arryve-sales-pitch.pptx',
+  );
   await pres.writeFile({ fileName: outPath });
   console.log(`✓ Wrote ${outPath} (${shotPaths.length} slides)`);
 }

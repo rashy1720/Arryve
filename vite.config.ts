@@ -29,6 +29,7 @@ export default defineConfig(({mode}) => {
           pitchru: path.resolve(__dirname, 'pitchru.html'),
           pitchuz: path.resolve(__dirname, 'pitchuz.html'),
           pitchsales: path.resolve(__dirname, 'pitchsales.html'),
+          pitchsalesv2: path.resolve(__dirname, 'pitchsalesv2.html'),
         },
       },
     },
