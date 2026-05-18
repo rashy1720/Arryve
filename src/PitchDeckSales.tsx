@@ -23,12 +23,12 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 
 /* Sales pitch — product-focused deck designed to be sent directly to hotel
    operators. Same design tokens as the investor deck; different slide set
-   (no market/team/competition/ask; adds ROI slider, trial terms, security
+   (no market/team/competition/ask; adds trial terms, security
    reassurance, and a direct CTA). */
 
 import { playArvyVoice, stopArvyVoice, VOICES } from './voice';
 
-const MAIN_SLIDES = 10;
+const MAIN_SLIDES = 9;
 
 export default function PitchDeckSales() {
   const [current, setCurrent] = useState(0);
@@ -75,7 +75,6 @@ export default function PitchDeckSales() {
     SlideMeetArvy,
     SlideHowItPlugsIn,
     SlideWhatArvyHandles,
-    SlideROI,
     SlidePricing,
     SlidePilotOnboarding,
     SlideSafeToTry,
@@ -361,7 +360,7 @@ function SlideProblem() {
     {
       big: <>$12<span className="italic font-light text-forest-950/75 text-[0.6em] align-top ml-1">k</span></>,
       label: 'revenue lost / month',
-      body: 'For an average small or mid-sized property, on the conservative math shown on slide 6. It compounds fast.',
+      body: 'For an average small or mid-sized property — and it compounds fast.',
     },
     {
       big: <>2.5<span className="italic font-light text-forest-950/75 text-[0.5em] align-baseline ml-2">hrs</span></>,
@@ -650,82 +649,7 @@ function SlideWhatArvyHandles() {
   );
 }
 
-/* ─── Slide 06 — ROI slider ──────────────────────────────────────── */
-
-function SlideROI() {
-  const [calls, setCalls] = useState(40);
-  const recovered = Math.round(calls * 30 * 0.33 * 0.15 * 150);
-  const price = 1799;
-  const roi = Math.max(1, Math.round(recovered / price));
-
-  return (
-    <Slide tone="warm">
-      <div className="relative">
-        <SlideNumber n={6} />
-        <Eyebrow>Your ROI</Eyebrow>
-        <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-10 text-balance">
-          Drag the slider. <em className="italic font-light">See the money Arvy brings back.</em>
-        </h2>
-
-        <div className="rounded-3xl bg-white border border-forest-950/10 p-8 md:p-10 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.2)] max-w-4xl">
-          <div className="text-[12px] uppercase tracking-[0.22em] text-forest-950/55 font-medium mb-6">
-            Example — a mid-sized property taking <span className="tabular-nums">{calls}</span> calls a day
-          </div>
-          <div className="grid md:grid-cols-2 gap-10 mb-8">
-            <div>
-              <div className="font-serif text-[56px] md:text-[76px] font-normal tracking-[-0.03em] leading-[0.95] text-forest-950 tabular-nums mb-2">
-                ${recovered.toLocaleString()}
-              </div>
-              <div className="text-[12px] md:text-[13px] text-forest-950/65 leading-snug max-w-[22ch]">
-                in bookings Arvy recovers each month
-              </div>
-            </div>
-            <div>
-              <div className="font-serif text-[56px] md:text-[76px] font-normal tracking-[-0.03em] leading-[0.95] text-forest-950 tabular-nums mb-2">
-                <Highlight>≈ {roi}×</Highlight>
-              </div>
-              <div className="text-[12px] md:text-[13px] text-forest-950/65 leading-snug max-w-[22ch]">
-                ROI vs. $1,799 / month subscription
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-forest-950/10">
-            <div className="flex items-baseline justify-between mb-2">
-              <label htmlFor="sales-calls-slider" className="text-[11px] uppercase tracking-[0.22em] text-forest-950/60 font-medium">
-                Guest calls your property receives per day
-              </label>
-              <span className="font-mono text-[14px] text-forest-950 tabular-nums">{calls}</span>
-            </div>
-            <input
-              id="sales-calls-slider"
-              type="range"
-              min={10}
-              max={150}
-              step={5}
-              value={calls}
-              onChange={(e) => setCalls(Number(e.target.value))}
-              className="w-full accent-forest-900 cursor-pointer"
-            />
-            <div className="flex justify-between text-[10px] text-forest-950/45 font-mono mt-1.5 tabular-nums">
-              <span>10</span>
-              <span>150</span>
-            </div>
-            <p className="mt-3 text-[12px] text-forest-950/55 italic">
-              On the live page, drag the slider to your own call volume.
-            </p>
-          </div>
-        </div>
-
-        <p className="mt-6 text-[13px] italic text-forest-950/60 leading-[1.55] max-w-[60ch] text-pretty">
-          Conservative assumptions: 33% miss rate, 15% call-to-booking recovery, $150 average booking value. Most properties see meaningfully higher returns.
-        </p>
-      </div>
-    </Slide>
-  );
-}
-
-/* ─── Slide 07 — Pricing ──────────────────────────────────────────── */
+/* ─── Slide 06 — Pricing ──────────────────────────────────────────── */
 
 function SlidePricing() {
   const rows = [
@@ -749,7 +673,7 @@ function SlidePricing() {
   return (
     <Slide tone="light">
       <div className="relative">
-        <SlideNumber n={7} />
+        <SlideNumber n={6} />
         <Eyebrow>Simple pricing</Eyebrow>
         <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[20ch] mb-10 text-balance">
           One plan, <em className="italic font-light">per property.</em>
@@ -797,7 +721,7 @@ function SlidePricing() {
   );
 }
 
-/* ─── Slide 08 — Free trial & onboarding ─────────────────────────── */
+/* ─── Slide 07 — Free trial & onboarding ─────────────────────────── */
 
 function SlidePilotOnboarding() {
   const steps = [
@@ -821,7 +745,7 @@ function SlidePilotOnboarding() {
   return (
     <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={8} />
+        <SlideNumber n={7} />
         <Eyebrow>Free for 30 days</Eyebrow>
         <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-10 text-balance">
           Live on your line in 5 days. <em className="italic font-light">Free for the next 30.</em>
@@ -885,7 +809,7 @@ function SlidePilotOnboarding() {
   );
 }
 
-/* ─── Slide 09 — Safe to try ─────────────────────────────────────── */
+/* ─── Slide 08 — Safe to try ─────────────────────────────────────── */
 
 function SlideSafeToTry() {
   const items = [
@@ -909,7 +833,7 @@ function SlideSafeToTry() {
   return (
     <Slide tone="light">
       <div className="relative">
-        <SlideNumber n={9} />
+        <SlideNumber n={8} />
         <Eyebrow>Why it's safe to try</Eyebrow>
         <h2 className="font-serif text-[44px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-12 text-balance">
           Nothing to lose <em className="italic font-light">by trying it.</em>
@@ -948,14 +872,14 @@ function SlideSafeToTry() {
   );
 }
 
-/* ─── Slide 10 — Ready when you are (CTA) ────────────────────────── */
+/* ─── Slide 09 — Ready when you are (CTA) ────────────────────────── */
 
 function SlideCTA() {
   return (
     <section className="film-grain relative h-full w-full bg-forest-950 text-ivory-50 flex items-start md:items-center overflow-y-auto md:overflow-hidden">
       <div className="warm-wash absolute inset-0 z-[1] opacity-50" />
       <div className="relative z-[3] max-w-6xl mx-auto w-full px-6 md:px-20 py-10 md:py-0 pb-28 md:pb-0">
-        <SlideNumber n={10} dark />
+        <SlideNumber n={9} dark />
         <ArryveMark className="h-8 mb-8 opacity-85" invert />
         <Eyebrow dark>Ready when you are</Eyebrow>
 
