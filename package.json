@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "build:pptx": "tsx scripts/build-pptx.ts"
+    "build:pptx": "tsx scripts/build-pptx.ts",
+    "build:sales-pptx": "tsx scripts/build-sales-pptx.ts"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.2.9",
@@ -32,6 +33,7 @@
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
     "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^25.0.3",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
