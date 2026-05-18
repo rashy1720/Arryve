@@ -73,12 +73,12 @@ export default function PitchDeckSales() {
     SlideHook,
     SlideProblem,
     SlideMeetArvy,
-    SlideHowItWorks,
-    SlideIntegration,
+    SlideHowItPlugsIn,
+    SlideWhatArvyHandles,
     SlideROI,
     SlidePricing,
-    SlidePilot,
-    SlideSecurity,
+    SlidePilotOnboarding,
+    SlideSafeToTry,
     SlideCTA,
   ];
 
@@ -508,14 +508,70 @@ function SlideMeetArvy() {
   );
 }
 
-/* ─── Slide 04 — How it works (3 scenarios) ──────────────────────── */
+/* ─── Slide 04 — How it plugs in ─────────────────────────────────── */
 
-function SlideHowItWorks() {
+function SlideHowItPlugsIn() {
+  const steps = [
+    {
+      title: 'Forward your line',
+      body: "Point your hotel's existing phone number at Arvy. No new hardware, no app for your team — keep the phone you have.",
+    },
+    {
+      title: 'Arvy answers, 24/7',
+      body: "Every call, day or night, in your hotel's voice. It books rooms and answers the questions guests actually ask.",
+    },
+    {
+      title: 'It lands in your system',
+      body: 'Each booking is written straight into your booking system (PMS). Anything that needs a person is transferred to your front desk — with the note already written.',
+    },
+  ];
+
+  return (
+    <Slide tone="white">
+      <div className="relative">
+        <SlideNumber n={4} />
+        <Eyebrow>How it works</Eyebrow>
+        <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[20ch] mb-12 text-balance">
+          It's <Highlight>one phone-line change</Highlight>.
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-5">
+          {steps.map((s, i) => (
+            <div key={s.title} className="relative rounded-2xl bg-ivory-50 border border-forest-950/10 p-7">
+              <div className="flex items-center justify-between mb-5">
+                <div className="h-9 w-9 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[13px] tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </div>
+                {i < steps.length - 1 && (
+                  <ArrowRight className="w-4 h-4 text-forest-950/30 hidden md:block" />
+                )}
+              </div>
+              <h3 className="font-serif text-[22px] md:text-[24px] font-normal leading-[1.2] text-forest-950 mb-3 text-pretty">
+                {s.title}
+              </h3>
+              <p className="text-[13px] md:text-[14px] text-forest-950/70 leading-[1.55] text-pretty">
+                {s.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 pt-6 border-t border-forest-950/10 text-[15px] md:text-[17px] text-forest-950 italic font-serif font-light max-w-[52ch] text-pretty">
+          <Highlight>If you can forward your phone line, you can run Arvy.</Highlight>
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
+/* ─── Slide 05 — What Arvy handles ───────────────────────────────── */
+
+function SlideWhatArvyHandles() {
   const scenarios = [
     {
       n: '01',
       label: 'New booking',
-      title: 'A reservation written straight into your PMS.',
+      title: 'A reservation written straight into your system.',
       transcript: [
         { who: 'Guest', text: 'Hi, any chance you have a king tonight?' },
         { who: 'Arvy', text: 'One king at $189, breakfast included. Whose name?' },
@@ -528,7 +584,7 @@ function SlideHowItWorks() {
       label: 'Returning guest',
       title: "Your guest's profile pulled in real time.",
       transcript: [
-        { who: 'Guest', text: "Hi, this is Sarah Chen — confirming Saturday?" },
+        { who: 'Guest', text: 'Hi, this is Sarah Chen — confirming Saturday?' },
         { who: 'Arvy', text: 'Welcome back, Ms. Chen. King suite, 3 PM check-in. Shuttle again?' },
       ],
       outcome: 'Confirmed',
@@ -537,7 +593,7 @@ function SlideHowItWorks() {
     {
       n: '03',
       label: 'Escalation',
-      title: 'Transferred to your team — with the note already written.',
+      title: 'Transferred to your team — note already written.',
       transcript: [
         { who: 'Guest', text: 'Can you split our bill three ways?' },
         { who: 'Arvy', text: "I'll note that on your reservation and put you through now." },
@@ -547,131 +603,45 @@ function SlideHowItWorks() {
     },
   ];
 
-  const [active, setActive] = useState(0);
-  const s = scenarios[active];
-
   return (
-    <Slide tone="white">
+    <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={4} />
-        <Eyebrow>How it works</Eyebrow>
-        <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-8 text-balance">
+        <SlideNumber n={5} />
+        <Eyebrow>What it handles</Eyebrow>
+        <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-10 text-balance">
           Three kinds of calls. <em className="italic font-light">One steady voice.</em>
         </h2>
 
-        <div className="flex flex-wrap gap-2 mb-6" role="tablist">
-          {scenarios.map((sc, i) => (
-            <button
-              key={sc.n}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              onClick={() => setActive(i)}
-              className={`inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[12px] uppercase tracking-[0.2em] font-medium transition ${
-                i === active
-                  ? 'bg-forest-950 text-ivory-50'
-                  : 'bg-forest-950/[0.04] text-forest-950/65 hover:bg-forest-950/[0.08] hover:text-forest-950'
-              }`}
-            >
-              <span className="font-mono tabular-nums">{sc.n}</span>
-              <span>{sc.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="rounded-3xl border border-forest-950/10 bg-ivory-50 p-7 md:p-8 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.2)]">
-          <h3 className="font-serif text-[24px] md:text-[32px] font-normal tracking-[-0.015em] leading-[1.2] text-forest-950 mb-6 text-pretty">
-            {s.title}
-          </h3>
-          <div className="grid md:grid-cols-2 gap-6 md:gap-10">
-            <div className="space-y-4">
-              {s.transcript.map((t, j) => (
-                <div key={j}>
-                  <div className="text-[10px] uppercase tracking-[0.22em] text-forest-950/50 font-medium mb-1">
-                    {t.who}
-                  </div>
-                  <p className="text-[15px] md:text-base text-forest-950/90 leading-[1.5]">{t.text}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-col justify-end gap-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-forest-950 text-ivory-50 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] font-medium self-start">
-                <Check className="w-3 h-3" />
-                {s.outcome}
-              </div>
-              <div className="text-[12px] text-forest-950/55 tabular-nums">{s.meta}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Slide>
-  );
-}
-
-/* ─── Slide 05 — Integration timeline ────────────────────────────── */
-
-function SlideIntegration() {
-  const steps = [
-    {
-      day: 'Day 1',
-      title: 'Kickoff call',
-      body: 'We learn your property — amenities, policies, common questions, and your preferred voice.',
-    },
-    {
-      day: 'Day 3',
-      title: 'Knowledge base + PMS wiring',
-      body: 'Arvy is trained on your hotel and connected to your PMS for live reads and writes.',
-    },
-    {
-      day: 'Day 5',
-      title: 'Arvy answers live',
-      body: "Forward your line to Arvy. We monitor the first 48 hours with you side by side.",
-    },
-  ];
-
-  return (
-    <Slide tone="light">
-      <div className="relative">
-        <SlideNumber n={5} />
-        <Eyebrow>Integration</Eyebrow>
-        <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[20ch] mb-10 text-balance">
-          Live on your line in <Highlight>under a week</Highlight>.
-        </h2>
-
-        <div className="mb-12">
-          <div className="text-[10px] uppercase tracking-[0.22em] text-forest-950/60 font-medium mb-4">
-            Works with your PMS on day one
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <BrandLogo domain="hotelkey.com" name="HotelKey" size="md" />
-            <BrandLogo domain="oracle.com" name="Opera" size="md" />
-            <BrandLogo domain="cloudbeds.com" name="Cloudbeds" size="md" />
-            <BrandLogo domain="mews.com" name="Mews" size="md" />
-            <BrandLogo domain="twilio.com" name="Twilio" size="md" />
-            <BrandLogo domain="stayntouch.com" name="Stayntouch" size="md" />
-          </div>
-          <p className="mt-3 text-[13px] text-forest-950/60 italic">
-            Running something else? Tell us — we'll build the integration for your pilot.
-          </p>
-        </div>
-
         <div className="grid md:grid-cols-3 gap-5">
-          {steps.map((s, i) => (
-            <div key={s.day} className="relative rounded-2xl bg-white border border-forest-950/10 p-7">
-              <div className="flex items-center justify-between mb-5">
-                <div className="font-mono text-[11px] tracking-wider text-forest-900 font-semibold">
-                  {s.day}
-                </div>
-                <div className="h-8 w-8 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[12px] tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
-                </div>
+          {scenarios.map((s) => (
+            <div
+              key={s.n}
+              className="rounded-3xl border border-forest-950/10 bg-white p-6 md:p-7 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.18)] flex flex-col"
+            >
+              <div className="flex items-center gap-2.5 mb-5 text-[11px] uppercase tracking-[0.2em] font-medium text-forest-950/65">
+                <span className="font-mono tabular-nums">{s.n}</span>
+                <span>{s.label}</span>
               </div>
-              <h3 className="font-serif text-[22px] md:text-[24px] font-normal leading-[1.2] text-forest-950 mb-3 text-pretty">
+              <h3 className="font-serif text-[20px] md:text-[22px] font-normal tracking-[-0.015em] leading-[1.2] text-forest-950 mb-5 text-pretty">
                 {s.title}
               </h3>
-              <p className="text-[13px] md:text-[14px] text-forest-950/70 leading-[1.55] text-pretty">
-                {s.body}
-              </p>
+              <div className="space-y-3 mb-6">
+                {s.transcript.map((t, j) => (
+                  <div key={j}>
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-forest-950/50 font-medium mb-1">
+                      {t.who}
+                    </div>
+                    <p className="text-[14px] text-forest-950/90 leading-[1.5]">{t.text}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-auto flex items-center justify-between">
+                <div className="inline-flex items-center gap-2 rounded-full bg-forest-950 text-ivory-50 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] font-medium">
+                  <Check className="w-3 h-3" />
+                  {s.outcome}
+                </div>
+                <div className="text-[11px] text-forest-950/55 tabular-nums">{s.meta}</div>
+              </div>
             </div>
           ))}
         </div>
@@ -827,29 +797,24 @@ function SlidePricing() {
   );
 }
 
-/* ─── Slide 08 — 14-day pilot ────────────────────────────────────── */
+/* ─── Slide 08 — Pilot & onboarding ──────────────────────────────── */
 
-function SlidePilot() {
+function SlidePilotOnboarding() {
   const steps = [
     {
-      window: 'Day 0',
-      title: 'Sign the pilot agreement',
-      body: "The $2,500 onboarding fee covers setup. No monthly charges until you continue.",
-    },
-    {
-      window: 'Days 1–4',
+      window: 'Days 1–5',
       title: 'We build Arvy for your property',
-      body: "Kickoff call, knowledge base, PMS wiring, your hotel's voice.",
+      body: "Kickoff call, your knowledge base, wiring to your booking system, your hotel's voice. Live on your line by day 5.",
     },
     {
-      window: 'Days 5–18',
-      title: 'Arvy takes calls on your line',
-      body: 'Live on your forwarding number. You watch every transcript in real time.',
+      window: 'Days 5–19',
+      title: 'Arvy takes calls on your real line',
+      body: '14 days live on your forwarding number. You watch every transcript as it happens.',
     },
     {
       window: 'Day 19',
       title: 'Keep it, or walk away',
-      body: 'Continue at $1,799/mo or cancel. Your call.',
+      body: 'Continue at $1,799/mo, or cancel. Your call, no pressure.',
     },
   ];
 
@@ -858,25 +823,42 @@ function SlidePilot() {
       <div className="relative">
         <SlideNumber n={8} />
         <Eyebrow>Try it risk-free</Eyebrow>
-        <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-10 text-balance">
-          14 days live on your line. <em className="italic font-light">Walk away if it doesn't work.</em>
+        <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-10 text-balance">
+          Live on your line in 5 days. <em className="italic font-light">14 days to decide.</em>
         </h2>
 
-        <div className="grid md:grid-cols-4 gap-4 mb-10">
+        <div className="mb-10">
+          <div className="text-[10px] uppercase tracking-[0.22em] text-forest-950/60 font-medium mb-4">
+            Works with your booking system on day one
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <BrandLogo domain="hotelkey.com" name="HotelKey" size="md" />
+            <BrandLogo domain="oracle.com" name="Opera" size="md" />
+            <BrandLogo domain="cloudbeds.com" name="Cloudbeds" size="md" />
+            <BrandLogo domain="mews.com" name="Mews" size="md" />
+            <BrandLogo domain="twilio.com" name="Twilio" size="md" />
+            <BrandLogo domain="stayntouch.com" name="Stayntouch" size="md" />
+          </div>
+          <p className="mt-3 text-[13px] text-forest-950/60 italic">
+            Running something else? Tell us — we'll build the integration for your pilot.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-4 mb-10">
           {steps.map((s, i) => (
-            <div key={s.window} className="rounded-2xl bg-white border border-forest-950/10 p-5">
+            <div key={s.window} className="rounded-2xl bg-white border border-forest-950/10 p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="font-mono text-[11px] text-forest-900 font-semibold tracking-wider">
                   {s.window}
                 </div>
-                <div className="h-6 w-6 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[10px] tabular-nums">
+                <div className="h-7 w-7 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[11px] tabular-nums">
                   {String(i + 1).padStart(2, '0')}
                 </div>
               </div>
-              <h3 className="font-serif text-[18px] md:text-[19px] font-normal leading-[1.2] text-forest-950 mb-2 text-pretty">
+              <h3 className="font-serif text-[19px] md:text-[20px] font-normal leading-[1.2] text-forest-950 mb-2 text-pretty">
                 {s.title}
               </h3>
-              <p className="text-[12px] md:text-[13px] text-forest-950/70 leading-[1.5] text-pretty">
+              <p className="text-[13px] text-forest-950/70 leading-[1.5] text-pretty">
                 {s.body}
               </p>
             </div>
@@ -890,10 +872,10 @@ function SlidePilot() {
             </div>
             <div>
               <div className="text-[11px] uppercase tracking-[0.22em] text-ivory-100/70 font-medium mb-2">
-                Pilot guarantee
+                The guarantee
               </div>
               <p className="font-serif text-[18px] md:text-[22px] font-light leading-[1.3] text-ivory-50 text-pretty">
-                If Arvy doesn't capture <Highlight dark>at least one real booking</Highlight> in 14 days, we refund your onboarding fee.
+                If Arvy doesn't capture <Highlight dark>at least one real booking</Highlight> in your 14 days, your onboarding fee is refunded.
               </p>
             </div>
           </div>
@@ -903,24 +885,24 @@ function SlidePilot() {
   );
 }
 
-/* ─── Slide 09 — Security & trust ────────────────────────────────── */
+/* ─── Slide 09 — Safe to try ─────────────────────────────────────── */
 
-function SlideSecurity() {
+function SlideSafeToTry() {
   const items = [
     {
       icon: Lock,
-      title: 'End-to-end encryption',
-      body: 'TLS 1.3 in transit, AES-256 at rest. Every call leg, every PMS write.',
-    },
-    {
-      icon: Shield,
-      title: 'Privacy by design',
-      body: 'No guest data retained beyond what your PMS already holds. GDPR-compliant, US-hosted.',
+      title: 'Your data stays safe',
+      body: 'As protected as it already is in your booking system — encrypted in transit and at rest, and never sold.',
     },
     {
       icon: Headphones,
-      title: 'Your call data stays yours',
-      body: 'Transcripts exportable anytime. You own the data. You control escalation rules.',
+      title: 'You stay in control',
+      body: 'You own every call transcript and can export them anytime. Sensitive calls — medical, payment disputes — always go to a human.',
+    },
+    {
+      icon: Shield,
+      title: 'Built by operators',
+      body: 'Made by hotel people, in Cincinnati, for the calls hotels keep missing. We sweat the details because we lived them.',
     },
   ];
 
@@ -928,9 +910,9 @@ function SlideSecurity() {
     <Slide tone="light">
       <div className="relative">
         <SlideNumber n={9} />
-        <Eyebrow>Security & data</Eyebrow>
+        <Eyebrow>Why it's safe to try</Eyebrow>
         <h2 className="font-serif text-[44px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-12 text-balance">
-          Enterprise-grade security. <em className="italic font-light">Built for hotels.</em>
+          Nothing to lose <em className="italic font-light">by trying it.</em>
         </h2>
 
         <div className="grid md:grid-cols-3 gap-6 mb-10">
@@ -952,20 +934,15 @@ function SlideSecurity() {
           })}
         </div>
 
-        <div className="pt-6 border-t border-forest-950/10 grid md:grid-cols-3 gap-6 text-[13px] text-forest-950/70">
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/55 font-medium mb-2">Compliance path</div>
-            SOC 2 Type I — in progress, targeted Q3 2026
-          </div>
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/55 font-medium mb-2">Escalation rules</div>
-            Hard-route medical, payment disputes, and PII requests to your team
-          </div>
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/55 font-medium mb-2">Voice ownership</div>
-            Your property gets a custom voice — trained on your tone, not a generic AI
-          </div>
+        <div className="rounded-3xl bg-forest-950 text-ivory-50 p-7 md:p-8 max-w-3xl mb-6">
+          <p className="font-serif text-[18px] md:text-[22px] font-light leading-[1.3] text-ivory-50 text-pretty">
+            <Highlight dark>If Arvy doesn't capture at least one real booking in your 14 days, your onboarding fee is refunded.</Highlight> You risk a forwarded phone line — nothing else.
+          </p>
         </div>
+
+        <p className="text-[13px] text-forest-950/60 italic">
+          SOC 2 Type I in progress, targeted Q3 2026 — stated plainly, not buried.
+        </p>
       </div>
     </Slide>
   );
@@ -988,6 +965,23 @@ function SlideCTA() {
         <p className="font-serif text-[22px] md:text-[28px] font-light italic text-ivory-100/85 max-w-[36ch] leading-[1.2] mb-12 text-pretty">
           Book a 30-minute call. See your own property's calls in a live Arvy simulation.
         </p>
+
+        <div className="grid sm:grid-cols-3 gap-px bg-ivory-100/15 rounded-2xl overflow-hidden border border-ivory-100/15 max-w-4xl mb-10">
+          {[
+            { k: 'What it is', v: "AI that answers your hotel's phone and books rooms, 24/7" },
+            { k: 'What it costs', v: '$1,799 / month + $2,500 one-time setup' },
+            { k: 'How to start', v: '14-day risk-free pilot · live in 5 days · cancel anytime' },
+          ].map((c) => (
+            <div key={c.k} className="bg-forest-950 p-5">
+              <div className="text-[10px] uppercase tracking-[0.22em] text-ivory-100/55 font-medium mb-2">
+                {c.k}
+              </div>
+              <div className="text-[14px] md:text-[15px] text-ivory-50 leading-snug">
+                {c.v}
+              </div>
+            </div>
+          ))}
+        </div>
 
         <div className="grid md:grid-cols-[1.1fr_1fr] gap-4 max-w-4xl mb-10">
           {/* Primary: Book a call */}
