@@ -2,10 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
-  Calendar,
   Check,
-  Mail,
   Lock,
   Heart,
   Shield,
@@ -550,21 +547,9 @@ function SlideMath() {
   const breakevenBookings = Math.ceil(monthly / avgBookingValue);
 
   const impact = [
-    {
-      big: '+2.5 hrs/day',
-      label: 'back to your front desk',
-      body: 'No more switchboard duty — Arvy handles parking, breakfast, check-in, the same FAQs all day.',
-    },
-    {
-      big: '100% answered',
-      label: 'every call, 24/7',
-      body: 'After hours, peak check-in, every line busy — no voicemail, no booking lost to the next hotel.',
-    },
-    {
-      big: 'Better in person',
-      label: 'desk guests come first',
-      body: 'Your team stays with the guest in front of them instead of breaking away for the phone.',
-    },
+    { big: '+2.5 hrs/day', label: 'back to the front desk' },
+    { big: '100% answered', label: 'every guest call, 24/7' },
+    { big: 'Fully present', label: 'staff focus on in-person guests' },
   ];
 
   return (
@@ -616,20 +601,22 @@ function SlideMath() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-x-6 gap-y-4 mb-5 max-w-5xl">
-          {impact.map((it) => (
-            <div key={it.label}>
-              <div className="font-serif text-[26px] md:text-[30px] text-forest-950 leading-none mb-1.5">
-                {it.big}
+        <div className="max-w-5xl">
+          <div className="text-[11px] md:text-[12px] uppercase tracking-[0.2em] text-forest-950/45 font-medium mb-6">
+            Beyond the recovered revenue
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {impact.map((it) => (
+              <div key={it.label}>
+                <div className="font-serif text-[30px] md:text-[40px] text-forest-950 leading-none mb-2.5">
+                  {it.big}
+                </div>
+                <div className="text-[14px] md:text-[16px] text-forest-950/60 leading-[1.4]">
+                  {it.label}
+                </div>
               </div>
-              <div className="text-[11px] md:text-[12px] uppercase tracking-[0.16em] text-forest-950/55 font-semibold mb-2.5">
-                {it.label}
-              </div>
-              <p className="text-[14px] md:text-[16px] text-forest-950/70 leading-[1.55] text-pretty">
-                {it.body}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </Slide>
@@ -853,47 +840,32 @@ function SlideCTA() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4 max-w-4xl mb-10">
-          {/* Schedule via the website */}
-          <a
-            href="https://tryarryve.com"
-            target="_blank"
-            rel="noreferrer"
-            className="group flex items-center gap-5 rounded-3xl bg-ivory-50 text-forest-950 p-6 md:p-7 hover:bg-white transition-colors"
-          >
-            <div className="h-14 w-14 rounded-full bg-forest-950 text-ivory-50 grid place-items-center flex-shrink-0">
-              <Calendar className="w-6 h-6" />
+        <div className="flex flex-col sm:flex-row sm:items-start gap-8 sm:gap-16 mb-12">
+          <div>
+            <div className="text-[11px] uppercase tracking-[0.22em] text-ivory-100/55 font-medium mb-2.5">
+              Schedule a demo
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/60 font-medium mb-1.5">
-                Schedule a call
-              </div>
-              <div className="font-serif text-[22px] md:text-[26px] text-forest-950 leading-tight">
-                tryarryve.com
-              </div>
-              <div className="text-[13px] text-forest-950/65 mt-2">Pick a time online</div>
+            <a
+              href="https://tryarryve.com"
+              target="_blank"
+              rel="noreferrer"
+              className="font-serif text-[28px] md:text-[36px] text-ivory-50 leading-tight hover:text-white transition-colors"
+            >
+              tryarryve.com
+            </a>
+          </div>
+          <span className="hidden sm:block w-px self-stretch bg-ivory-100/15" />
+          <div>
+            <div className="text-[11px] uppercase tracking-[0.22em] text-ivory-100/55 font-medium mb-2.5">
+              Email
             </div>
-            <ArrowUpRight className="w-5 h-5 text-forest-950/50 group-hover:text-forest-950 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
-          </a>
-
-          {/* Email */}
-          <a
-            href="mailto:contact@tryarryve.com"
-            className="group flex items-center gap-5 rounded-3xl bg-ivory-50/[0.06] border border-ivory-100/20 p-6 md:p-7 hover:bg-ivory-50/[0.12] transition-colors backdrop-blur-sm"
-          >
-            <div className="h-14 w-14 rounded-full bg-ivory-50 text-forest-950 grid place-items-center flex-shrink-0">
-              <Mail className="w-6 h-6" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-ivory-100/70 font-medium mb-1.5">
-                Email us
-              </div>
-              <div className="font-serif text-[17px] md:text-[20px] text-ivory-50 leading-tight">
-                contact@tryarryve.com
-              </div>
-              <div className="text-[13px] text-ivory-100/65 mt-2">Reply within a few hours</div>
-            </div>
-          </a>
+            <a
+              href="mailto:contact@tryarryve.com"
+              className="font-serif text-[28px] md:text-[36px] text-ivory-50 leading-tight hover:text-white transition-colors"
+            >
+              contact@tryarryve.com
+            </a>
+          </div>
         </div>
 
         <div className="flex items-center gap-3 text-[12px] text-ivory-100/55">
