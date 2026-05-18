@@ -329,8 +329,8 @@ function SlideHook() {
         <h1 className="font-serif text-[56px] md:text-[88px] lg:text-[104px] font-normal tracking-[-0.03em] leading-[0.96] text-ivory-50 max-w-[16ch] mb-6">
           Answer <em className="italic font-light">every</em> guest call.
         </h1>
-        <p className="font-serif text-[24px] md:text-[34px] font-light italic text-ivory-100/85 max-w-[24ch] leading-[1.2] mb-12 text-pretty">
-          Meet Arvy — the <Highlight dark>AI voice for your front desk</Highlight>.
+        <p className="font-serif text-[22px] md:text-[30px] font-light italic text-ivory-100/85 max-w-[30ch] leading-[1.25] mb-12 text-pretty">
+          Arvy is the AI that <Highlight dark>answers your hotel's phone</Highlight> — 24/7, in your hotel's voice — and books the room while the call is still live.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-ivory-100/70 font-medium">
