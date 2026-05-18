@@ -13,10 +13,6 @@ import {
   Headphones,
 } from 'lucide-react';
 
-/* Same Google appointment schedule used by the landing page's "Book a
-   Demo" CTA. Override via VITE_BOOK_DEMO_URL env var if needed. */
-const DEFAULT_BOOK_DEMO_URL = 'https://calendar.app.google/eo9uCycR6vUZLAau8';
-const BOOK_DEMO_URL = import.meta.env.VITE_BOOK_DEMO_URL || DEFAULT_BOOK_DEMO_URL;
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
 /* Sales pitch — product-focused deck designed to be sent directly to hotel
@@ -24,7 +20,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
    (no market/team/competition/ask; adds trial terms, security
    reassurance, and a direct CTA). */
 
-const MAIN_SLIDES = 9;
+const MAIN_SLIDES = 8;
 
 export default function PitchDeckSales() {
   const [current, setCurrent] = useState(0);
@@ -69,7 +65,6 @@ export default function PitchDeckSales() {
     SlideHook,
     SlideProblem,
     SlideMeetArvy,
-    SlideHowItPlugsIn,
     SlideWhatArvyHandles,
     SlideMath,
     SlidePricing,
@@ -396,108 +391,40 @@ function SlideProblem() {
   );
 }
 
-/* ─── Slide 03 — Meet Arvy ────────────────────────────────────────── */
+/* ─── Slide 03 — Meet Arvy & how it works ───────────────────────── */
 
 function SlideMeetArvy() {
-  return (
-    <Slide tone="warm">
-      <div className="relative grid md:grid-cols-[1.15fr_1fr] gap-14 md:gap-20 items-center">
-        <SlideNumber n={3} />
-
-        <div>
-          <Eyebrow>The fix, in one sentence</Eyebrow>
-          <h2 className="font-serif text-[48px] md:text-[72px] font-normal tracking-[-0.03em] leading-[1.0] text-forest-950 mb-6 text-balance">
-            Meet <em className="italic font-light">Arvy.</em>
-          </h2>
-          <p className="font-serif text-[22px] md:text-[28px] text-forest-950/85 leading-[1.25] max-w-[28ch] text-pretty mb-8">
-            Your <Highlight>24 / 7 AI front desk voice</Highlight>.
-          </p>
-
-          <ul className="space-y-3 text-[15px] md:text-base text-forest-950/85 leading-[1.5] mb-8">
-            {[
-              <>Answers <strong className="font-medium">every call</strong>, 24/7, in your hotel's voice</>,
-              <>Closes bookings <strong className="font-medium">live</strong> and writes them to your booking system</>,
-              <>Hands off to your front desk when a human is needed — with the note already written</>,
-            ].map((line, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-forest-900 mt-1 flex-shrink-0" />
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-        <div className="rounded-3xl bg-white border border-forest-950/10 shadow-[0_40px_120px_-40px_rgba(3,36,30,0.28)] overflow-hidden">
-          <div className="flex items-center justify-between px-6 py-4 border-b border-ivory-200">
-            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-forest-950/70 font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest-900 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-forest-900" />
-              </span>
-              Live call
-            </div>
-            <div className="text-[11px] text-ivory-600 tabular-nums">11:42 PM</div>
-          </div>
-          <div className="px-6 py-6 space-y-4">
-            <div>
-              <div className="text-[9px] uppercase tracking-[0.22em] text-forest-950/50 font-medium mb-1">Guest</div>
-              <p className="text-[14px] text-forest-950/90 leading-[1.5]">Any chance you have a king tonight?</p>
-            </div>
-            <div>
-              <div className="text-[9px] uppercase tracking-[0.22em] text-forest-950/50 font-medium mb-1">Arvy</div>
-              <p className="text-[14px] text-forest-950/90 leading-[1.5]">
-                One king at $189, breakfast included. Whose name shall I put the reservation under?
-              </p>
-            </div>
-          </div>
-          <div className="px-6 py-4 border-t border-ivory-200 bg-ivory-50 flex items-center justify-between">
-            <div className="inline-flex items-center gap-2 rounded-full bg-forest-950 text-ivory-50 px-3 py-1 text-[9px] uppercase tracking-[0.2em] font-medium">
-              <Check className="w-3 h-3" />
-              Booking captured
-            </div>
-            <div className="text-[11px] text-ivory-600 tabular-nums">0:42 · synced to your system</div>
-          </div>
-        </div>
-        <p className="mt-4 text-[12px] text-forest-950/60 italic text-center">
-          That's a real Arvy call, start to finish.
-        </p>
-        </div>
-      </div>
-    </Slide>
-  );
-}
-
-/* ─── Slide 04 — How it plugs in ─────────────────────────────────── */
-
-function SlideHowItPlugsIn() {
   const steps = [
     {
-      title: 'Forward your line',
-      body: "Point your hotel's existing phone number at Arvy. No new hardware, no app for your team — keep the phone you have.",
+      title: 'Point your number at Arvy',
+      body: 'Call-forward your existing hotel line. No hardware, no app, nothing for your team to learn.',
     },
     {
-      title: 'Arvy answers, 24/7',
-      body: "Every call, day or night, in your hotel's voice. It books rooms and answers the questions guests actually ask.",
+      title: 'Arvy handles the call',
+      body: "It greets guests in your property's tone, answers what they ask, and closes the booking on the spot.",
     },
     {
-      title: 'It lands in your system',
-      body: 'Each booking is written straight into your booking system (PMS). Anything that needs a person is transferred to your front desk — with the note already written.',
+      title: 'Everything syncs back',
+      body: 'Reservations write straight into your PMS; whatever needs a person routes to the front desk with context.',
     },
   ];
 
   return (
-    <Slide tone="white">
+    <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={4} />
-        <Eyebrow>How it works</Eyebrow>
-        <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[20ch] mb-12 text-balance">
-          It's <Highlight>one phone-line change</Highlight>.
+        <SlideNumber n={3} />
+        <Eyebrow>The fix · how it works</Eyebrow>
+        <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.03em] leading-[1.0] text-forest-950 max-w-[18ch] mb-5 text-balance">
+          Meet <em className="italic font-light">Arvy</em> — your AI front desk voice.
         </h2>
+        <p className="font-serif text-[20px] md:text-[26px] text-forest-950/80 leading-[1.3] max-w-[42ch] text-pretty mb-12">
+          One phone-line change, and every guest call gets answered{' '}
+          <Highlight>around the clock</Highlight>.
+        </p>
 
         <div className="grid md:grid-cols-3 gap-5">
           {steps.map((s, i) => (
-            <div key={s.title} className="relative rounded-2xl bg-ivory-50 border border-forest-950/10 p-7">
+            <div key={s.title} className="relative rounded-2xl bg-white border border-forest-950/10 p-7">
               <div className="flex items-center justify-between mb-5">
                 <div className="h-9 w-9 rounded-full bg-forest-950 text-ivory-50 grid place-items-center font-mono text-[13px] tabular-nums">
                   {String(i + 1).padStart(2, '0')}
@@ -506,7 +433,7 @@ function SlideHowItPlugsIn() {
                   <ArrowRight className="w-4 h-4 text-forest-950/30 hidden md:block" />
                 )}
               </div>
-              <h3 className="font-serif text-[22px] md:text-[24px] font-normal leading-[1.2] text-forest-950 mb-3 text-pretty">
+              <h3 className="font-serif text-[21px] md:text-[23px] font-normal leading-[1.2] text-forest-950 mb-3 text-pretty">
                 {s.title}
               </h3>
               <p className="text-[13px] md:text-[14px] text-forest-950/70 leading-[1.55] text-pretty">
@@ -516,15 +443,15 @@ function SlideHowItPlugsIn() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-forest-950/10 text-[15px] md:text-[17px] text-forest-950 italic font-serif font-light max-w-[52ch] text-pretty">
-          <Highlight>If you can forward your phone line, you can run Arvy.</Highlight>
+        <div className="mt-10 pt-6 border-t border-forest-950/10 text-[15px] md:text-[17px] text-forest-950 italic font-serif font-light max-w-[52ch] text-pretty">
+          <Highlight>Live in days, not months.</Highlight>
         </div>
       </div>
     </Slide>
   );
 }
 
-/* ─── Slide 05 — What Arvy handles ───────────────────────────────── */
+/* ─── Slide 04 — What Arvy handles ───────────────────────────────── */
 
 function SlideWhatArvyHandles() {
   const scenarios = [
@@ -566,7 +493,7 @@ function SlideWhatArvyHandles() {
   return (
     <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={5} />
+        <SlideNumber n={4} />
         <Eyebrow>What it handles</Eyebrow>
         <h2 className="font-serif text-[42px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-10 text-balance">
           Three kinds of calls. <em className="italic font-light">One steady voice.</em>
@@ -610,7 +537,7 @@ function SlideWhatArvyHandles() {
   );
 }
 
-/* ─── Slide 06 — The math (ROI + operational impact) ─────────────── */
+/* ─── Slide 05 — The math (ROI + operational impact) ─────────────── */
 
 function SlideMath() {
   /* Illustrative placeholders — not measured. Rebuilt with the property's
@@ -643,7 +570,7 @@ function SlideMath() {
   return (
     <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={6} />
+        <SlideNumber n={5} />
         <Eyebrow>Will it pay for itself?</Eyebrow>
         <h2 className="font-serif text-[46px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-8 text-balance">
           The math, <em className="italic font-light">before you decide.</em>
@@ -709,7 +636,7 @@ function SlideMath() {
   );
 }
 
-/* ─── Slide 07 — Pricing ──────────────────────────────────────────── */
+/* ─── Slide 06 — Pricing ──────────────────────────────────────────── */
 
 function SlidePricing() {
   const rows = [
@@ -733,7 +660,7 @@ function SlidePricing() {
   return (
     <Slide tone="light">
       <div className="relative">
-        <SlideNumber n={7} />
+        <SlideNumber n={6} />
         <Eyebrow>Simple pricing</Eyebrow>
         <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[20ch] mb-10 text-balance">
           One plan, <em className="italic font-light">per property.</em>
@@ -781,7 +708,7 @@ function SlidePricing() {
   );
 }
 
-/* ─── Slide 08 — Risk-free (try it / why it's safe) ──────────────── */
+/* ─── Slide 07 — Risk-free (try it / why it's safe) ──────────────── */
 
 function SlideRiskFree() {
   const steps = [
@@ -823,7 +750,7 @@ function SlideRiskFree() {
   return (
     <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={8} />
+        <SlideNumber n={7} />
         <Eyebrow>Try it risk-free</Eyebrow>
         <h2 className="font-serif text-[42px] md:text-[58px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-8 text-balance">
           Live in 5 days. Free for 14. <em className="italic font-light">Nothing to lose.</em>
@@ -891,22 +818,22 @@ function SlideRiskFree() {
   );
 }
 
-/* ─── Slide 09 — Ready when you are (CTA) ────────────────────────── */
+/* ─── Slide 08 — Ready when you are (CTA) ────────────────────────── */
 
 function SlideCTA() {
   return (
     <section className="film-grain relative h-full w-full bg-forest-950 text-ivory-50 flex items-start md:items-center overflow-y-auto md:overflow-hidden">
       <div className="warm-wash absolute inset-0 z-[1] opacity-50" />
       <div className="relative z-[3] max-w-6xl mx-auto w-full px-6 md:px-20 py-10 md:py-0 pb-28 md:pb-0">
-        <SlideNumber n={9} dark />
+        <SlideNumber n={8} dark />
         <ArryveMark className="h-8 mb-8 opacity-85" invert />
         <Eyebrow dark>Ready when you are</Eyebrow>
 
         <h2 className="font-serif text-[56px] md:text-[88px] font-normal tracking-[-0.03em] leading-[0.96] text-ivory-50 max-w-[20ch] mb-6">
           Let's get Arvy on <em className="italic font-light">your line.</em>
         </h2>
-        <p className="font-serif text-[22px] md:text-[28px] font-light italic text-ivory-100/85 max-w-[36ch] leading-[1.2] mb-12 text-pretty">
-          Book a 30-minute call. See your own property's calls in a live Arvy simulation.
+        <p className="font-serif text-[22px] md:text-[28px] font-light italic text-ivory-100/85 max-w-[42ch] leading-[1.2] mb-12 text-pretty">
+          See Arvy run on your own property's calls — schedule a live demo at tryarryve.com.
         </p>
 
         <div className="grid sm:grid-cols-3 gap-px bg-ivory-100/15 rounded-2xl overflow-hidden border border-ivory-100/15 max-w-4xl mb-10">
@@ -926,10 +853,10 @@ function SlideCTA() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-[1.1fr_1fr] gap-4 max-w-4xl mb-10">
-          {/* Primary: Book a call */}
+        <div className="grid md:grid-cols-2 gap-4 max-w-4xl mb-10">
+          {/* Schedule via the website */}
           <a
-            href={BOOK_DEMO_URL}
+            href="https://tryarryve.com"
             target="_blank"
             rel="noreferrer"
             className="group flex items-center gap-5 rounded-3xl bg-ivory-50 text-forest-950 p-6 md:p-7 hover:bg-white transition-colors"
@@ -939,17 +866,17 @@ function SlideCTA() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/60 font-medium mb-1.5">
-                Book a call
+                Schedule a call
               </div>
-              <div className="font-serif text-[22px] md:text-[28px] text-forest-950 leading-tight">
-                30 min · live demo
+              <div className="font-serif text-[22px] md:text-[26px] text-forest-950 leading-tight">
+                tryarryve.com
               </div>
-              <div className="text-[13px] text-forest-950/65 mt-2">Pick any time that works</div>
+              <div className="text-[13px] text-forest-950/65 mt-2">Pick a time online</div>
             </div>
             <ArrowUpRight className="w-5 h-5 text-forest-950/50 group-hover:text-forest-950 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
           </a>
 
-          {/* Secondary: Email */}
+          {/* Email */}
           <a
             href="mailto:contact@tryarryve.com"
             className="group flex items-center gap-5 rounded-3xl bg-ivory-50/[0.06] border border-ivory-100/20 p-6 md:p-7 hover:bg-ivory-50/[0.12] transition-colors backdrop-blur-sm"
@@ -959,9 +886,9 @@ function SlideCTA() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[11px] uppercase tracking-[0.22em] text-ivory-100/70 font-medium mb-1.5">
-                Or email us
+                Email us
               </div>
-              <div className="font-serif text-[20px] md:text-[24px] text-ivory-50 leading-tight break-all">
+              <div className="font-serif text-[17px] md:text-[20px] text-ivory-50 leading-tight">
                 contact@tryarryve.com
               </div>
               <div className="text-[13px] text-ivory-100/65 mt-2">Reply within a few hours</div>
@@ -971,7 +898,7 @@ function SlideCTA() {
 
         <div className="flex items-center gap-3 text-[12px] text-ivory-100/55">
           <Heart className="w-3.5 h-3.5 text-ivory-100/60 fill-ivory-100/60" />
-          <span>Made in Cincinnati · Built by hotel operators for hotel operators · arryve.com</span>
+          <span>Built by hotel operators for hotel operators · arryve.com</span>
         </div>
       </div>
     </section>
