@@ -645,12 +645,12 @@ function SlideMath() {
       <div className="relative">
         <SlideNumber n={6} />
         <Eyebrow>Will it pay for itself?</Eyebrow>
-        <h2 className="font-serif text-[40px] md:text-[54px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-6 text-balance">
+        <h2 className="font-serif text-[46px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-8 text-balance">
           The math, <em className="italic font-light">before you decide.</em>
         </h2>
 
-        <div className="rounded-3xl bg-white border border-forest-950/10 p-6 md:p-7 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.2)] max-w-5xl mb-6">
-          <div className="text-[11px] md:text-[12px] uppercase tracking-[0.2em] text-forest-950/55 font-medium mb-4">
+        <div className="rounded-3xl bg-white border border-forest-950/10 p-7 md:p-10 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.2)] max-w-5xl mb-8">
+          <div className="text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-forest-950/55 font-medium mb-6">
             Missed calls / mo &nbsp;×&nbsp; booking rate &nbsp;×&nbsp; avg booking value &nbsp;=&nbsp; recovered revenue
           </div>
           <div className="grid md:grid-cols-4 gap-3 md:gap-4 mb-5">
@@ -662,15 +662,15 @@ function SlideMath() {
             ].map((c) => (
               <div
                 key={c.l}
-                className={`rounded-2xl p-4 md:p-5 ${c.hot ? 'bg-forest-950 text-ivory-50' : 'bg-ivory-50 border border-forest-950/10'}`}
+                className={`rounded-2xl p-5 md:p-7 ${c.hot ? 'bg-forest-950 text-ivory-50' : 'bg-ivory-50 border border-forest-950/10'}`}
               >
                 <div
-                  className={`font-serif text-[30px] md:text-[38px] leading-none tabular-nums mb-1.5 ${c.hot ? 'text-ivory-50' : 'text-forest-950'}`}
+                  className={`font-serif text-[38px] md:text-[50px] leading-none tabular-nums mb-2 ${c.hot ? 'text-ivory-50' : 'text-forest-950'}`}
                 >
                   {c.hot ? <Highlight dark>{c.v}</Highlight> : c.v}
                 </div>
                 <div
-                  className={`text-[10px] md:text-[11px] uppercase tracking-[0.16em] font-medium ${c.hot ? 'text-ivory-100/70' : 'text-forest-950/55'}`}
+                  className={`text-[11px] md:text-[13px] uppercase tracking-[0.16em] font-medium ${c.hot ? 'text-ivory-100/70' : 'text-forest-950/55'}`}
                 >
                   {c.l}
                 </div>
@@ -679,11 +679,11 @@ function SlideMath() {
           </div>
           <div className="pt-4 border-t border-forest-950/10 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <Zap className="w-4 h-4 text-forest-900 self-center" />
-            <span className="font-serif text-[18px] md:text-[21px] text-forest-950">
+            <span className="font-serif text-[22px] md:text-[27px] text-forest-950">
               Breakeven: Arvy pays for itself at{' '}
               <Highlight>~{breakevenBookings} recovered bookings / month</Highlight>
             </span>
-            <span className="text-[13px] text-forest-950/55">
+            <span className="text-[15px] text-forest-950/55">
               (${monthly.toLocaleString()}/mo ÷ ${avgBookingValue} avg booking)
             </span>
           </div>
@@ -692,28 +692,17 @@ function SlideMath() {
         <div className="grid md:grid-cols-3 gap-x-6 gap-y-4 mb-5 max-w-5xl">
           {impact.map((it) => (
             <div key={it.label}>
-              <div className="font-serif text-[20px] md:text-[22px] text-forest-950 leading-none mb-1">
+              <div className="font-serif text-[26px] md:text-[30px] text-forest-950 leading-none mb-1.5">
                 {it.big}
               </div>
-              <div className="text-[10px] uppercase tracking-[0.16em] text-forest-950/55 font-semibold mb-2">
+              <div className="text-[11px] md:text-[12px] uppercase tracking-[0.16em] text-forest-950/55 font-semibold mb-2.5">
                 {it.label}
               </div>
-              <p className="text-[12px] md:text-[13px] text-forest-950/70 leading-[1.5] text-pretty">
+              <p className="text-[14px] md:text-[16px] text-forest-950/70 leading-[1.55] text-pretty">
                 {it.body}
               </p>
             </div>
           ))}
-        </div>
-
-        <div className="flex items-start gap-3 text-[12px] text-forest-950/55 leading-[1.55] max-w-[84ch]">
-          <span className="inline-flex items-center rounded-full border border-dashed border-amber-500/70 bg-amber-400/10 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] font-semibold text-amber-700 flex-shrink-0">
-            Assumptions
-          </span>
-          <p>
-            Every number here — recovered revenue and hours saved — is an illustrative
-            placeholder, not a measured result. We rebuild it with the property's real call
-            volume, ADR, and staffing on the demo call.
-          </p>
         </div>
       </div>
     </Slide>
