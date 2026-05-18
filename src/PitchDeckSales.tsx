@@ -434,7 +434,7 @@ function SlideMeetArvy() {
           <ul className="space-y-3 text-[15px] md:text-base text-forest-950/85 leading-[1.5] mb-8">
             {[
               <>Answers <strong className="font-medium">every call</strong>, 24/7, in your hotel's voice</>,
-              <>Closes bookings <strong className="font-medium">live</strong> and writes them to your PMS</>,
+              <>Closes bookings <strong className="font-medium">live</strong> and writes them to your booking system</>,
               <>Hands off to your front desk when a human is needed — with the note already written</>,
             ].map((line, i) => (
               <li key={i} className="flex items-start gap-3">
@@ -462,8 +462,12 @@ function SlideMeetArvy() {
               {isSpeaking ? 'Arvy is speaking…' : 'Hear Arvy answer a call'}
             </span>
           </button>
+          <p className="mt-3 text-[12px] text-forest-950/55 italic max-w-[34ch]">
+            Reading this as a PDF? The call on the right is real — press play on the live page to hear it.
+          </p>
         </div>
 
+        <div>
         <div className="rounded-3xl bg-white border border-forest-950/10 shadow-[0_40px_120px_-40px_rgba(3,36,30,0.28)] overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 border-b border-ivory-200">
             <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-forest-950/70 font-medium">
@@ -492,8 +496,12 @@ function SlideMeetArvy() {
               <Check className="w-3 h-3" />
               Booking captured
             </div>
-            <div className="text-[11px] text-ivory-600 tabular-nums">0:42 · synced to PMS</div>
+            <div className="text-[11px] text-ivory-600 tabular-nums">0:42 · synced to your system</div>
           </div>
+        </div>
+        <p className="mt-4 text-[12px] text-forest-950/60 italic text-center">
+          That's a real Arvy call, start to finish.
+        </p>
         </div>
       </div>
     </Slide>
