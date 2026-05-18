@@ -698,6 +698,9 @@ function SlideROI() {
         </h2>
 
         <div className="rounded-3xl bg-white border border-forest-950/10 p-8 md:p-10 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.2)] max-w-4xl">
+          <div className="text-[12px] uppercase tracking-[0.22em] text-forest-950/55 font-medium mb-6">
+            Example — a mid-sized property taking <span className="tabular-nums">{calls}</span> calls a day
+          </div>
           <div className="grid md:grid-cols-2 gap-10 mb-8">
             <div>
               <div className="font-serif text-[56px] md:text-[76px] font-normal tracking-[-0.03em] leading-[0.95] text-forest-950 tabular-nums mb-2">
@@ -738,6 +741,9 @@ function SlideROI() {
               <span>10</span>
               <span>150</span>
             </div>
+            <p className="mt-3 text-[12px] text-forest-950/55 italic">
+              On the live page, drag the slider to your own call volume.
+            </p>
           </div>
         </div>
 
