@@ -818,7 +818,7 @@ function SlidePricing() {
               ))}
             </ul>
             <div className="mt-6 pt-5 border-t border-forest-950/10 text-[14px] italic font-serif text-forest-950/80 leading-[1.5]">
-              <Highlight>Still cheaper than your call center</Highlight> — and captures bookings they can't.
+              <Highlight>Less than one extra front-desk hire</Highlight> — and it captures the bookings you're losing today.
             </div>
           </div>
         </div>
