@@ -24,7 +24,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
    (no market/team/competition/ask; adds trial terms, security
    reassurance, and a direct CTA). */
 
-const MAIN_SLIDES = 8;
+const MAIN_SLIDES = 9;
 
 export default function PitchDeckSales() {
   const [current, setCurrent] = useState(0);
@@ -71,6 +71,7 @@ export default function PitchDeckSales() {
     SlideMeetArvy,
     SlideHowItPlugsIn,
     SlideWhatArvyHandles,
+    SlideMath,
     SlidePricing,
     SlideRiskFree,
     SlideCTA,
@@ -609,7 +610,117 @@ function SlideWhatArvyHandles() {
   );
 }
 
-/* ─── Slide 06 — Pricing ──────────────────────────────────────────── */
+/* ─── Slide 06 — The math (ROI + operational impact) ─────────────── */
+
+function SlideMath() {
+  /* Illustrative placeholders — not measured. Rebuilt with the property's
+     real call volume, ADR, and staffing on the demo call. */
+  const missedCallsPerMonth = 200;
+  const conversion = 0.25;
+  const avgBookingValue = 180;
+  const recovered = missedCallsPerMonth * conversion * avgBookingValue;
+  const monthly = 1799;
+  const breakevenBookings = Math.ceil(monthly / avgBookingValue);
+
+  const impact = [
+    {
+      big: '+2.5 hrs/day',
+      label: 'back to your front desk',
+      body: 'No more switchboard duty — Arvy handles parking, breakfast, check-in, the same FAQs all day.',
+    },
+    {
+      big: '100% answered',
+      label: 'every call, 24/7',
+      body: 'After hours, peak check-in, every line busy — no voicemail, no booking lost to the next hotel.',
+    },
+    {
+      big: 'Better in person',
+      label: 'desk guests come first',
+      body: 'Your team stays with the guest in front of them instead of breaking away for the phone.',
+    },
+  ];
+
+  return (
+    <Slide tone="warm">
+      <div className="relative">
+        <SlideNumber n={6} />
+        <Eyebrow>Will it pay for itself?</Eyebrow>
+        <h2 className="font-serif text-[40px] md:text-[54px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[22ch] mb-6 text-balance">
+          The math, <em className="italic font-light">before you decide.</em>
+        </h2>
+
+        <div className="rounded-3xl bg-white border border-forest-950/10 p-6 md:p-7 shadow-[0_30px_80px_-40px_rgba(3,36,30,0.2)] max-w-5xl mb-6">
+          <div className="text-[11px] md:text-[12px] uppercase tracking-[0.2em] text-forest-950/55 font-medium mb-4">
+            Missed calls / mo &nbsp;×&nbsp; booking rate &nbsp;×&nbsp; avg booking value &nbsp;=&nbsp; recovered revenue
+          </div>
+          <div className="grid md:grid-cols-4 gap-3 md:gap-4 mb-5">
+            {[
+              { v: missedCallsPerMonth.toString(), l: 'missed calls / mo' },
+              { v: `${Math.round(conversion * 100)}%`, l: 'become bookings' },
+              { v: `$${avgBookingValue}`, l: 'avg booking value' },
+              { v: `$${recovered.toLocaleString()}`, l: 'recovered / mo', hot: true },
+            ].map((c) => (
+              <div
+                key={c.l}
+                className={`rounded-2xl p-4 md:p-5 ${c.hot ? 'bg-forest-950 text-ivory-50' : 'bg-ivory-50 border border-forest-950/10'}`}
+              >
+                <div
+                  className={`font-serif text-[30px] md:text-[38px] leading-none tabular-nums mb-1.5 ${c.hot ? 'text-ivory-50' : 'text-forest-950'}`}
+                >
+                  {c.hot ? <Highlight dark>{c.v}</Highlight> : c.v}
+                </div>
+                <div
+                  className={`text-[10px] md:text-[11px] uppercase tracking-[0.16em] font-medium ${c.hot ? 'text-ivory-100/70' : 'text-forest-950/55'}`}
+                >
+                  {c.l}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="pt-4 border-t border-forest-950/10 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <Zap className="w-4 h-4 text-forest-900 self-center" />
+            <span className="font-serif text-[18px] md:text-[21px] text-forest-950">
+              Breakeven: Arvy pays for itself at{' '}
+              <Highlight>~{breakevenBookings} recovered bookings / month</Highlight>
+            </span>
+            <span className="text-[13px] text-forest-950/55">
+              (${monthly.toLocaleString()}/mo ÷ ${avgBookingValue} avg booking)
+            </span>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-x-6 gap-y-4 mb-5 max-w-5xl">
+          {impact.map((it) => (
+            <div key={it.label}>
+              <div className="font-serif text-[20px] md:text-[22px] text-forest-950 leading-none mb-1">
+                {it.big}
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-forest-950/55 font-semibold mb-2">
+                {it.label}
+              </div>
+              <p className="text-[12px] md:text-[13px] text-forest-950/70 leading-[1.5] text-pretty">
+                {it.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-start gap-3 text-[12px] text-forest-950/55 leading-[1.55] max-w-[84ch]">
+          <span className="inline-flex items-center rounded-full border border-dashed border-amber-500/70 bg-amber-400/10 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] font-semibold text-amber-700 flex-shrink-0">
+            Assumptions
+          </span>
+          <p>
+            Every number here — recovered revenue and hours saved — is an illustrative
+            placeholder, not a measured result. We rebuild it with the property's real call
+            volume, ADR, and staffing on the demo call.
+          </p>
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
+/* ─── Slide 07 — Pricing ──────────────────────────────────────────── */
 
 function SlidePricing() {
   const rows = [
@@ -633,7 +744,7 @@ function SlidePricing() {
   return (
     <Slide tone="light">
       <div className="relative">
-        <SlideNumber n={6} />
+        <SlideNumber n={7} />
         <Eyebrow>Simple pricing</Eyebrow>
         <h2 className="font-serif text-[44px] md:text-[64px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[20ch] mb-10 text-balance">
           One plan, <em className="italic font-light">per property.</em>
@@ -681,7 +792,7 @@ function SlidePricing() {
   );
 }
 
-/* ─── Slide 07 — Risk-free (try it / why it's safe) ──────────────── */
+/* ─── Slide 08 — Risk-free (try it / why it's safe) ──────────────── */
 
 function SlideRiskFree() {
   const steps = [
@@ -723,7 +834,7 @@ function SlideRiskFree() {
   return (
     <Slide tone="warm">
       <div className="relative">
-        <SlideNumber n={7} />
+        <SlideNumber n={8} />
         <Eyebrow>Try it risk-free</Eyebrow>
         <h2 className="font-serif text-[42px] md:text-[58px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 max-w-[24ch] mb-8 text-balance">
           Live in 5 days. Free for 14. <em className="italic font-light">Nothing to lose.</em>
@@ -791,14 +902,14 @@ function SlideRiskFree() {
   );
 }
 
-/* ─── Slide 08 — Ready when you are (CTA) ────────────────────────── */
+/* ─── Slide 09 — Ready when you are (CTA) ────────────────────────── */
 
 function SlideCTA() {
   return (
     <section className="film-grain relative h-full w-full bg-forest-950 text-ivory-50 flex items-start md:items-center overflow-y-auto md:overflow-hidden">
       <div className="warm-wash absolute inset-0 z-[1] opacity-50" />
       <div className="relative z-[3] max-w-6xl mx-auto w-full px-6 md:px-20 py-10 md:py-0 pb-28 md:pb-0">
-        <SlideNumber n={8} dark />
+        <SlideNumber n={9} dark />
         <ArryveMark className="h-8 mb-8 opacity-85" invert />
         <Eyebrow dark>Ready when you are</Eyebrow>
 
