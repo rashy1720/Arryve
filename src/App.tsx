@@ -1120,92 +1120,200 @@ function TryACallSection() {
 
 /* ─── Integrations ─── */
 
-const SYNC_EVENTS: Array<{ dir: "read" | "write"; text: string }> = [
-  { dir: "read", text: "Availability · king, 1 night @ $189" },
-  { dir: "write", text: "Reservation HK-8842 · D. Johnson" },
-  { dir: "read", text: "Guest profile · S. Chen · 2 prior stays" },
-  { dir: "write", text: "Note on folio F-2284 · split 3 ways" },
-  { dir: "read", text: "Policy · pet fee, late check-out" },
-  { dir: "write", text: "Confirmation SMS queued to guest" },
-  { dir: "read", text: "Rate plan · AAA rate unlocked" },
-  { dir: "write", text: "Preference · late checkout flagged" },
-  { dir: "read", text: "Availability · suite, 3 nights @ $420" },
-  { dir: "write", text: "Reservation HK-8843 · R. Singh" },
-  { dir: "read", text: "Folio F-2284 · pending charges $312" },
-  { dir: "write", text: "Transfer note · to ext. 100" },
+type IntegrationStatus = "Live" | "In progress" | "Partner target";
+
+type EcosystemPartner = {
+  name: string;
+  category: string;
+  status: IntegrationStatus;
+  detail: string;
+  emphasis?: boolean;
+};
+
+const ECOSYSTEM_PARTNERS: EcosystemPartner[] = [
+  {
+    name: "HotelKey",
+    category: "PMS",
+    status: "Live",
+    detail: "Current property workflow for availability, reservations, guest notes, and front-desk handoff.",
+    emphasis: true,
+  },
+  {
+    name: "Twilio",
+    category: "Voice",
+    status: "Live",
+    detail: "Phone routing, call forwarding, recordings, transcripts, and escalation paths.",
+    emphasis: true,
+  },
+  {
+    name: "Oracle OPERA Cloud",
+    category: "PMS / OHIP",
+    status: "In progress",
+    detail: "Adapter path for availability, reservations, guest profiles, and stay context.",
+  },
+  {
+    name: "Cloudbeds",
+    category: "PMS",
+    status: "In progress",
+    detail: "Priority build path for independent hotels that need booking and guest-profile sync.",
+  },
+  {
+    name: "Mews",
+    category: "PMS",
+    status: "In progress",
+    detail: "Modern PMS API target for reservation lookup, notes, and guest-service context.",
+  },
+  {
+    name: "Stayntouch",
+    category: "PMS",
+    status: "In progress",
+    detail: "Roadmap adapter for mobile-first hotel teams and lightweight front-desk workflows.",
+  },
+  {
+    name: "apaleo",
+    category: "PMS",
+    status: "Partner target",
+    detail: "Open API partner target for a fast co-build and marketplace motion.",
+  },
+  {
+    name: "Fiserv / Clover",
+    category: "Payments + POS",
+    status: "Partner target",
+    detail: "Payments and POS path for deposits, folios, upsells, and routed payment questions.",
+  },
+  {
+    name: "Open Hotel",
+    category: "Competitive target",
+    status: "Partner target",
+    detail: "Flag-plant outreach target from the partner plan — useful for proving Arryve can meet hotels where they already operate.",
+  },
 ];
 
+const STATUS_SUMMARY: Array<{ status: IntegrationStatus; label: string; copy: string }> = [
+  { status: "Live", label: "Live", copy: "working connection" },
+  { status: "In progress", label: "In progress", copy: "adapter build queue" },
+  { status: "Partner target", label: "Partner target", copy: "outreach priority" },
+];
+
+const ECOSYSTEM_EVENTS: Array<{ status: IntegrationStatus; text: string }> = [
+  { status: "Live", text: "Caller asks for tonight's availability → Arvy checks the live PMS path." },
+  { status: "Live", text: "Guest needs a human → call context and transcript move with the transfer." },
+  { status: "In progress", text: "OPERA / Cloudbeds / Mews adapters are scoped for reservation + profile sync." },
+  { status: "In progress", text: "Hotel-specific policies stay in Arryve while PMS data stays in the source system." },
+  { status: "Partner target", text: "apaleo and Fiserv/Clover are outreach targets — not certified partnerships yet." },
+];
+
+function statusTone(status: IntegrationStatus, active = false) {
+  if (status === "Live") {
+    return active
+      ? "bg-forest-950 text-ivory-50 border-forest-950 shadow-[0_20px_50px_-28px_rgba(3,36,30,0.85)]"
+      : "bg-forest-950/8 text-forest-950 border-forest-950/18";
+  }
+  if (status === "In progress") {
+    return active
+      ? "bg-white text-forest-950 border-forest-900/45 shadow-[0_20px_50px_-34px_rgba(3,36,30,0.55)]"
+      : "bg-white text-forest-950/82 border-forest-950/12";
+  }
+  return active
+    ? "bg-ivory-50 text-forest-950 border-ivory-400 shadow-[0_20px_50px_-34px_rgba(58,53,45,0.28)]"
+    : "bg-ivory-50/80 text-forest-950/62 border-ivory-300";
+}
+
 function IntegrationsSection() {
-  const tools = ["HotelKey", "Opera", "Cloudbeds", "Mews", "Twilio", "Stayntouch"];
-  const [activePMS, setActivePMS] = useState("HotelKey");
+  const [selectedPartner, setSelectedPartner] = useState<EcosystemPartner>(ECOSYSTEM_PARTNERS[0]);
+  const leftPartners = ECOSYSTEM_PARTNERS.slice(0, 5);
+  const rightPartners = ECOSYSTEM_PARTNERS.slice(5);
 
   return (
     <section id="integrations" className="bg-ivory-100 px-5 sm:px-8 md:px-12 pt-24 pb-24 flex items-center">
       <div className="max-w-6xl mx-auto w-full">
         <FadeIn>
-          <div className="grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-20 items-start mb-12 md:mb-14">
+          <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-18 items-end mb-10 md:mb-14">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-forest-950/60 mb-6">
                 <span className="h-px w-8 bg-forest-950/40" />
-                Works with your stack
+                Integrations ecosystem
               </div>
-              <h2 className="font-serif text-[36px] md:text-[52px] font-normal tracking-[-0.02em] leading-[1.02] text-forest-950 text-balance">
-                Arvy speaks to your <em className="italic font-light">PMS</em> in real time.
+              <h2 className="font-serif text-[38px] md:text-[56px] lg:text-[64px] font-normal tracking-[-0.025em] leading-[1.02] text-forest-950 text-balance">
+                Arryve plugs into the <em className="italic font-light">hotel stack</em> around the front desk.
               </h2>
             </div>
             <div>
-              <p className="text-base md:text-lg text-ivory-700 leading-[1.6] text-pretty mt-1">
-                Arvy reads availability, rates, and guest history directly from your system, so every answer a caller hears is accurate — and writes new reservations, notes, and updates straight back. No spreadsheets, no copy-paste, no reconciliation Monday morning.
+              <p className="text-base md:text-lg text-ivory-700 leading-[1.6] text-pretty mb-5">
+                The goal is simple: Arvy answers the phone, checks the right system, writes back only where approved, and hands off context when a human should take over. We label the ecosystem honestly — live connections, adapters in progress, and partner targets.
               </p>
+              <div className="flex flex-wrap gap-2">
+                {STATUS_SUMMARY.map((item) => (
+                  <div key={item.status}>
+                    <StatusPill {...item} />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <LiveSyncCard pms={activePMS} />
-        </FadeIn>
+          <div className="rounded-[2rem] bg-white border border-forest-950/10 shadow-[0_40px_120px_-45px_rgba(3,36,30,0.28)] p-4 sm:p-5 md:p-7 relative overflow-hidden">
+            <div aria-hidden="true" className="hidden lg:block absolute inset-8 pointer-events-none">
+              <span className="absolute left-[12%] right-[12%] top-1/2 h-px bg-gradient-to-r from-transparent via-forest-900/38 to-transparent" />
+              <span className="absolute top-[12%] bottom-[12%] left-1/2 w-px bg-gradient-to-b from-transparent via-forest-900/30 to-transparent" />
+              <span className="absolute left-[26%] right-[26%] top-[28%] h-px bg-gradient-to-r from-transparent via-acid-500/35 to-transparent" />
+              <span className="absolute left-[26%] right-[26%] bottom-[28%] h-px bg-gradient-to-r from-transparent via-acid-500/28 to-transparent" />
+            </div>
 
-        <FadeIn delay={0.15}>
-          <div className="flex items-baseline justify-between mb-5 mt-10 md:mt-14">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/55 font-medium">
-              Connected systems
-            </div>
-            <div className="text-[11px] text-forest-950/45">
-              <span className="md:hidden">Tap a system to preview its sync</span>
-              <span className="hidden md:inline">Hover a system to preview its sync</span>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-ivory-200 border border-ivory-200 rounded-2xl overflow-hidden">
-            {tools.map((t) => {
-              const active = activePMS === t;
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  onMouseEnter={() => setActivePMS(t)}
-                  onFocus={() => setActivePMS(t)}
-                  onClick={() => { logCtaClick('pms_select', { pms: t }); setActivePMS(t); }}
-                  className={`h-24 md:h-28 flex items-center justify-center px-4 transition-all duration-300 relative ${
-                    active ? "bg-white" : "bg-ivory-100 hover:bg-ivory-50"
-                  }`}
-                >
-                  <span
-                    className={`font-serif text-[18px] md:text-[22px] tracking-tight transition-colors duration-300 ${
-                      active ? "text-forest-950" : "text-forest-950/65"
-                    }`}
-                  >
-                    {t}
-                  </span>
-                  {active && (
-                    <motion.span
-                      layoutId="pms-underline"
-                      className="absolute left-4 right-4 bottom-4 h-px bg-forest-900/60"
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            <div className="relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(230px,0.72fr)_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
+              <div className="space-y-3">
+                {leftPartners.map((partner) => (
+                  <div key={partner.name}>
+                    <PartnerTile
+                      partner={partner}
+                      active={selectedPartner.name === partner.name}
+                      onSelect={() => setSelectedPartner(partner)}
                     />
-                  )}
-                </button>
-              );
-            })}
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-[1.8rem] bg-forest-950 text-ivory-50 p-6 md:p-7 shadow-[0_26px_70px_-34px_rgba(3,36,30,0.95)] border border-ivory-50/10 text-center relative overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(242,198,44,0.18),transparent_48%)]" />
+                <div className="relative z-10">
+                  <div className="mx-auto mb-5 h-14 w-14 rounded-2xl bg-ivory-50 text-forest-950 grid place-items-center font-serif text-2xl shadow-[inset_0_-10px_18px_rgba(3,36,30,0.12)]">
+                    A
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.24em] text-ivory-100/65 font-medium mb-3">
+                    Arryve hub
+                  </div>
+                  <h3 className="font-serif text-[34px] md:text-[38px] font-normal tracking-[-0.02em] leading-none mb-4">
+                    Arvy
+                  </h3>
+                  <p className="text-sm text-ivory-100/78 leading-[1.55] text-pretty mb-5">
+                    Voice AI at the center: PMS context in, booking notes out, human escalation whenever confidence or policy requires it.
+                  </p>
+                  <div className="inline-flex items-center gap-2 rounded-full bg-ivory-50/10 border border-ivory-50/15 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-ivory-100/80">
+                    <Sparkles className="w-3 h-3 text-acid-400" />
+                    Hotel-first workflow
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {rightPartners.map((partner) => (
+                  <div key={partner.name}>
+                    <PartnerTile
+                      partner={partner}
+                      active={selectedPartner.name === partner.name}
+                      onSelect={() => setSelectedPartner(partner)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative z-10 grid lg:grid-cols-[0.92fr_1.08fr] gap-4 mt-5 md:mt-7">
+              <IntegrationDetailPanel partner={selectedPartner} />
+              <EcosystemNotes />
+            </div>
           </div>
         </FadeIn>
       </div>
@@ -1213,94 +1321,120 @@ function IntegrationsSection() {
   );
 }
 
-function LiveSyncCard({ pms }: { pms: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: '-20% 0px' });
-  const isDocumentVisible = useDocumentVisible();
-  const [events, setEvents] = useState(() =>
-    SYNC_EVENTS.slice(0, 5).map((e, i) => ({ ...e, id: i }))
-  );
-  const nextId = useRef(5);
-
-  useEffect(() => {
-    if (prefersReducedMotion() || !inView || !isDocumentVisible) return;
-
-    const interval = setInterval(() => {
-      setEvents((prev) => {
-        const next = SYNC_EVENTS[Math.floor(Math.random() * SYNC_EVENTS.length)];
-        const id = nextId.current++;
-        return [...prev.slice(1), { ...next, id }];
-      });
-    }, 2400);
-    return () => clearInterval(interval);
-  }, [inView, isDocumentVisible]);
-
+function StatusPill({ status, label, copy }: { status: IntegrationStatus; label: string; copy: string }) {
   return (
-    <div
-      ref={ref}
-      className="rounded-3xl bg-white border border-forest-950/10 shadow-[0_40px_120px_-40px_rgba(3,36,30,0.22)] overflow-hidden"
-    >
-      <div className="flex items-center justify-between px-6 md:px-8 py-5 border-b border-ivory-200">
-        <div className="flex items-center gap-3">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest-900 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-forest-900" />
-          </span>
-          <span className="text-[11px] uppercase tracking-[0.22em] text-forest-950/70 font-medium">
-            Live sync
-          </span>
-          <span className="text-forest-950/30 mx-1">·</span>
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={pms}
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              transition={{ duration: 0.25 }}
-              className="font-serif text-[15px] md:text-[17px] text-forest-950"
-            >
-              {pms}
-            </motion.span>
-          </AnimatePresence>
-        </div>
-        <div className="hidden sm:flex items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-forest-950/50 font-medium">
-          <div className="flex items-center gap-1.5">
-            <ArrowLeft className="w-3 h-3" />
-            Reads
-          </div>
-          <div className="flex items-center gap-1.5">
-            <ArrowRight className="w-3 h-3" />
-            Writes
-          </div>
-        </div>
-      </div>
+    <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] ${statusTone(status)}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${status === "Partner target" ? "bg-ivory-500" : "bg-forest-900"}`} />
+      <span className="font-medium">{label}</span>
+      <span className="opacity-60">·</span>
+      <span className="opacity-75">{copy}</span>
+    </div>
+  );
+}
 
-      <div className="px-6 md:px-8 py-4 md:py-5 min-h-[240px]">
-        <AnimatePresence initial={false}>
-          {events.map((e) => (
-            <motion.div
-              key={e.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-start gap-3 py-2.5 font-mono text-[13px] text-forest-950/85"
-            >
-              {e.dir === "read" ? (
-                <ArrowLeft className="w-3.5 h-3.5 text-forest-900 mt-1 flex-shrink-0" />
-              ) : (
-                <ArrowRight className="w-3.5 h-3.5 text-forest-900 mt-1 flex-shrink-0" />
-              )}
-              <span>
-                <span className="text-forest-950/45 mr-1.5 uppercase text-[10px] tracking-[0.12em]">
-                  {e.dir}
-                </span>
-                {e.text}
+function PartnerTile({
+  partner,
+  active,
+  onSelect,
+}: {
+  partner: EcosystemPartner;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onMouseEnter={onSelect}
+      onFocus={onSelect}
+      onClick={() => { logCtaClick('pms_select', { pms: partner.name, status: partner.status }); onSelect(); }}
+      aria-pressed={active}
+      className={`group w-full rounded-2xl border p-4 text-left transition-all duration-300 relative overflow-hidden ${statusTone(partner.status, active)}`}
+    >
+      {(partner.emphasis || active) && (
+        <span className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-forest-900" />
+      )}
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.2em] opacity-55 font-medium mb-1">
+            {partner.category}
+          </div>
+          <div className="font-serif text-[20px] md:text-[23px] leading-none tracking-[-0.01em]">
+            {partner.name}
+          </div>
+        </div>
+        <span className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-[9px] uppercase tracking-[0.18em] opacity-75">
+          {partner.status}
+        </span>
+      </div>
+      <p className="text-[13px] leading-[1.45] opacity-70 text-pretty">
+        {partner.detail}
+      </p>
+    </button>
+  );
+}
+
+function IntegrationDetailPanel({ partner }: { partner: EcosystemPartner }) {
+  return (
+    <div className="rounded-2xl bg-ivory-50 border border-ivory-200 p-5 md:p-6 min-h-[210px]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={partner.name}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.25 }}
+        >
+          <div className="flex items-center gap-2 mb-4">
+            <span className={`h-2 w-2 rounded-full ${partner.status === "Partner target" ? "bg-ivory-500" : "bg-forest-900"}`} />
+            <span className="text-[10px] uppercase tracking-[0.22em] text-forest-950/55 font-medium">
+              Selected system
+            </span>
+          </div>
+          <h3 className="font-serif text-[30px] md:text-[34px] text-forest-950 leading-none tracking-[-0.02em] mb-3">
+            {partner.name}
+          </h3>
+          <p className="text-sm md:text-[15px] text-ivory-700 leading-[1.6] text-pretty mb-5">
+            {partner.detail}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <span className={`inline-flex items-center rounded-full border px-3 py-1.5 text-[11px] ${statusTone(partner.status)}`}>
+              {partner.status}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-forest-950/10 bg-white px-3 py-1.5 text-[11px] text-forest-950/65">
+              {partner.category}
+            </span>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function EcosystemNotes() {
+  return (
+    <div className="rounded-2xl bg-forest-950 text-ivory-50 p-5 md:p-6 min-h-[210px]">
+      <div className="flex items-center justify-between gap-4 mb-5">
+        <div className="text-[10px] uppercase tracking-[0.22em] text-ivory-100/62 font-medium">
+          Integration posture
+        </div>
+        <div className="text-[10px] text-ivory-100/52">No fake badges · no overclaiming</div>
+      </div>
+      <div className="space-y-3">
+        {ECOSYSTEM_EVENTS.map((event, i) => (
+          <div key={i} className="flex items-start gap-3 text-sm text-ivory-100/82 leading-[1.45]">
+            {event.status === "Partner target" ? (
+              <ArrowRight className="w-3.5 h-3.5 text-ivory-100/45 mt-1 shrink-0" />
+            ) : (
+              <Check className="w-3.5 h-3.5 text-acid-400 mt-1 shrink-0" />
+            )}
+            <span>
+              <span className="text-ivory-100/48 mr-2 uppercase text-[10px] tracking-[0.16em]">
+                {event.status}
               </span>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+              {event.text}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -1321,9 +1455,9 @@ function EngineeringNoteSection() {
       detail: "Redundant carriers and automatic failover on every leg of the call.",
     },
     {
-      value: "6+",
-      label: "PMS systems supported",
-      detail: "HotelKey, Opera, Cloudbeds, Mews, Twilio, Stayntouch — and growing.",
+      value: "3-tier",
+      label: "Integration status model",
+      detail: "Live connections, adapter builds, and partner targets are labeled separately so the site never implies a certified partnership before one exists.",
     },
   ];
 
@@ -1419,7 +1553,7 @@ function PricingSection() {
   const included = [
     "Up to 2,000 inbound calls / month",
     "24/7 AI front desk coverage",
-    "PMS integration (HotelKey, Opera, Cloudbeds, Mews + more)",
+    "PMS integration setup scoped to your selected system",
     "Custom knowledge base setup",
     "Real-time transcripts & analytics",
     "Smart escalation & call transfer",
@@ -1454,7 +1588,7 @@ function PricingSection() {
               <span className="font-medium text-forest-950/90">$2,500 one-time onboarding</span> — covers PMS integration, voice setup, and your knowledge-base build.
             </p>
             <p className="text-base text-ivory-700 leading-[1.6] max-w-md mb-8 text-pretty">
-              Cancel anytime. The first 14 days are a live pilot — keep the PMS sync, test every scenario, and only continue if it's pulling its weight.
+              Cancel anytime. The first 14 days are a live pilot — test the call flow, PMS integration path, and escalation rules, then continue only if it's pulling its weight.
             </p>
             <a
               href={DEMO_REQUEST_PATH}
