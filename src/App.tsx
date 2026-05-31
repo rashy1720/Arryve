@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'motion/react';
+import { motion, AnimatePresence, useInView, useScroll } from 'motion/react';
 import { ArrowRight, ArrowLeft, ChevronDown, Check, RotateCw, Play, Pause, Info, Sparkles, Heart, Menu, X } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
@@ -11,12 +11,6 @@ import { CONTACT_EMAIL, MAILTO_CONTACT_URL, DEMO_REQUEST_PATH } from './booking'
 
 /* ─── Shared: speech helper ─── */
 
-const HERO_IMAGE_BASE =
-  'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop';
-const HERO_IMAGE = `${HERO_IMAGE_BASE}&w=1600&q=80`;
-const HERO_IMAGE_SRC_SET = [640, 960, 1280, 1600, 2400]
-  .map((width) => `${HERO_IMAGE_BASE}&w=${width}&q=80 ${width}w`)
-  .join(', ');
 // CONTACT_EMAIL / MAILTO_CONTACT_URL / DEMO_REQUEST_PATH / BOOK_DEMO_URL
 // now live in ./booking (single source of truth).
 
@@ -198,9 +192,7 @@ function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const linkCls = scrolled
-    ? "hover:text-forest-950 transition-colors"
-    : "hover:text-white transition-colors";
+  const linkCls = "hover:text-forest-950 transition-colors";
 
   const navLinks: Array<{ href: string; label: string }> = [
     { href: '#problem', label: 'Problem' },
@@ -220,16 +212,10 @@ function Navbar() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-6 h-[72px] flex items-center justify-between">
-          <img
-            src="/arryve-logo.svg"
-            alt="Arryve"
-            className={`h-7 transition-[filter] duration-300 ${
-              scrolled ? "" : "brightness-0 invert"
-            }`}
-          />
+          <img src="/arryve-logo.svg" alt="Arryve" className="h-7" />
           <div
             className={`hidden md:flex items-center gap-8 text-sm font-medium transition-colors ${
-              scrolled ? "text-forest-950/75" : "text-white/85"
+              scrolled ? "text-forest-950/75" : "text-forest-950/70"
             }`}
           >
             {navLinks.map((l) => (
@@ -239,11 +225,7 @@ function Navbar() {
           <a
             href={DEMO_REQUEST_PATH}
             onClick={() => logCtaClick('book_demo', { placement: 'top_nav' })}
-            className={`hidden md:inline-flex px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${
-              scrolled
-                ? "bg-forest-950 text-ivory-50 hover:bg-forest-900"
-                : "bg-ivory-50 text-forest-950 hover:bg-white"
-            }`}
+            className="hidden md:inline-flex px-5 py-2.5 rounded-full bg-forest-950 text-sm font-medium text-ivory-50 transition-colors hover:bg-forest-900"
           >
             Book a Demo
           </a>
@@ -257,7 +239,7 @@ function Navbar() {
             className={`md:hidden inline-flex items-center justify-center h-11 w-11 rounded-full transition-colors ${
               scrolled
                 ? "text-forest-950 hover:bg-forest-950/5"
-                : "text-ivory-50 hover:bg-ivory-50/10"
+                : "text-forest-950 hover:bg-forest-950/5"
             }`}
           >
             <Menu className="w-6 h-6" />
@@ -316,8 +298,6 @@ function Navbar() {
 /* ─── Hero ─── */
 
 function HeroSection() {
-  const { scrollY } = useScroll();
-  const imgY = useTransform(scrollY, [0, 800], [0, 80]);
   const {
     status: demoStatus,
     demoLocked,
@@ -356,82 +336,93 @@ function HeroSection() {
     : 'Talk to Arvy now';
 
   return (
-    <section className="film-grain relative min-h-[100svh] overflow-hidden text-white">
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.img
-          src={HERO_IMAGE}
-          srcSet={HERO_IMAGE_SRC_SET}
-          sizes="100vw"
-          width={1920}
-          height={1280}
-          alt="Hotel front desk agent on the phone"
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-          crossOrigin="anonymous"
-          className="absolute -top-[5%] left-0 w-full h-[112%] object-cover"
-          style={{ y: imgY }}
-        />
+    <section className="relative min-h-[100svh] overflow-hidden bg-ivory-50 text-forest-950">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 18% 26%, rgba(7, 58, 47, 0.055), transparent 30%), radial-gradient(circle at 82% 48%, rgba(197, 165, 114, 0.13), transparent 24%), linear-gradient(180deg, #FEFBF5 0%, #F7F3EC 100%)',
+        }}
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 hidden h-full w-[48%] lg:block">
+        <div className="absolute left-[11%] top-1/2 h-px w-[54%] bg-forest-950/10" />
+        <div className="absolute left-[11%] top-[calc(50%+18px)] text-[10px] uppercase tracking-[0.34em] text-forest-950/25">
+          Answers every call · 24/7
+        </div>
       </div>
-      <div className="warm-wash absolute inset-0 z-[2]" />
 
-      <div className="relative z-[5] flex min-h-[100svh] flex-col px-5 sm:px-8 md:px-12 pt-[96px] pb-10 md:pb-14">
-        <div className="mt-auto max-w-6xl mx-auto w-full grid md:grid-cols-[1.35fr_1fr] gap-10 md:gap-16 items-end">
-          <div>
+      <div className="relative flex min-h-[100svh] items-center px-5 pt-[104px] pb-14 sm:px-8 md:px-12 md:pb-16">
+        <div className="mx-auto grid w-full max-w-[1420px] gap-12 lg:grid-cols-[minmax(120px,1fr)_minmax(760px,900px)] lg:items-center">
+          <div className="hidden lg:block" aria-hidden="true" />
+
+          <div className="lg:justify-self-end">
             <FadeIn>
-              <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-ivory-100/80 mb-7">
-                <span className="h-px w-8 bg-ivory-100/60" />
+              <div className="mb-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-forest-950/50 sm:ml-auto sm:flex sm:w-max">
+                <span className="h-px w-8 bg-forest-950/30" />
                 Arryve for hotels
               </div>
             </FadeIn>
 
             <FadeIn delay={0.08}>
-              <h1 className="font-serif text-[44px] sm:text-[58px] md:text-[76px] lg:text-[92px] font-normal tracking-[-0.025em] leading-[0.98] text-ivory-50 text-balance max-w-[14ch]">
-                A better arrival <br className="hidden md:block" />
-                starts with the <em className="italic font-normal text-ivory-100/95">first call</em>.
-              </h1>
+              <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-end sm:gap-8">
+                <h1 className="order-2 max-w-none font-serif text-[38px] font-normal leading-[1.03] tracking-[-0.025em] text-forest-950 sm:order-1 sm:text-right sm:text-[44px] md:text-[52px] lg:text-[56px] xl:text-[60px]">
+                  <span className="sm:whitespace-nowrap">A better arrival</span><br />
+                  <span className="sm:whitespace-nowrap">starts with the <em className="italic font-normal">first call.</em></span>
+                </h1>
+                <img
+                  src="/brand-arrival-icon.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={260}
+                  height={279}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  className="order-1 w-[118px] flex-none select-none sm:order-2 sm:w-[154px] lg:w-[188px] xl:w-[204px]"
+                />
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.18}>
+              <div className="mt-8 max-w-xl sm:ml-auto sm:text-right">
+                <p className="text-base leading-[1.6] text-ivory-700 text-pretty md:text-lg">
+                  Meet <span className="italic">Arvy</span> — the AI voice that answers every guest call, captures bookings, handles routine questions, and hands off to your team when it matters.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-4 sm:justify-end md:gap-5">
+                  <a
+                    href={DEMO_REQUEST_PATH}
+                    onClick={() => logCtaClick('book_demo', { placement: 'hero' })}
+                    className="group inline-flex items-center gap-2 rounded-full bg-forest-950 px-6 py-3 text-sm font-medium text-ivory-50 transition-colors hover:bg-forest-900"
+                  >
+                    Book a demo
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleHearArvy}
+                    disabled={demoLocked && !demoActive}
+                    className="group inline-flex items-center gap-3 rounded-full border border-forest-950/15 bg-ivory-50/65 py-1.5 pr-5 pl-1.5 text-forest-950 backdrop-blur-sm transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                    aria-label={buttonLabel}
+                  >
+                    <span className="relative grid h-9 w-9 place-items-center rounded-full bg-forest-950 text-ivory-50">
+                      {!demoActive && !demoLocked && (
+                        <span className="absolute inset-0 rounded-full bg-forest-950 opacity-25 animate-ping" />
+                      )}
+                      <span className="relative">
+                        {demoActive ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-[1px]" />}
+                      </span>
+                    </span>
+                    <span className="text-sm font-medium">
+                      {buttonLabel}
+                    </span>
+                  </button>
+                </div>
+              </div>
             </FadeIn>
           </div>
-
-          <FadeIn delay={0.18}>
-            <div className="md:pb-3">
-              <p className="text-base md:text-lg text-ivory-100/85 leading-[1.55] max-w-md text-pretty mb-7">
-                Meet <span className="italic">Arvy</span> — the AI voice that answers every guest call. Captures bookings, handles routine questions, and hands off to your team when it matters.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 md:gap-5">
-                <a
-                  href={DEMO_REQUEST_PATH}
-                  onClick={() => logCtaClick('book_demo', { placement: 'hero' })}
-                  className="inline-flex items-center gap-2 bg-ivory-50 text-forest-950 px-6 py-3 rounded-full text-sm font-medium hover:bg-white transition-colors group"
-                >
-                  Book a demo
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleHearArvy}
-                  disabled={demoLocked && !demoActive}
-                  className="group inline-flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-full border border-ivory-50/25 bg-ivory-50/[0.06] backdrop-blur-sm hover:bg-ivory-50/[0.12] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-                  aria-label={buttonLabel}
-                >
-                  <span className="relative grid place-items-center h-9 w-9 rounded-full bg-ivory-50 text-forest-950">
-                    {!demoActive && !demoLocked && (
-                      <span className="absolute inset-0 rounded-full bg-ivory-50 opacity-60 animate-ping" />
-                    )}
-                    <span className="relative">
-                      {demoActive ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-[1px]" />}
-                    </span>
-                  </span>
-                  <span className="text-sm font-medium text-ivory-50">
-                    {buttonLabel}
-                  </span>
-                </button>
-              </div>
-            </div>
-          </FadeIn>
         </div>
-
       </div>
     </section>
   );
