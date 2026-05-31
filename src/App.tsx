@@ -1417,7 +1417,7 @@ function EcosystemNotes() {
         <div className="text-[10px] uppercase tracking-[0.22em] text-ivory-100/62 font-medium">
           Integration posture
         </div>
-        <div className="text-[10px] text-ivory-100/52">No fake badges · no overclaiming</div>
+        <div className="text-[10px] text-ivory-100/52">Status-labeled roadmap</div>
       </div>
       <div className="space-y-3">
         {ECOSYSTEM_EVENTS.map((event, i) => (
