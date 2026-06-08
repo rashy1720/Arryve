@@ -73,3 +73,24 @@ export async function syncMailbox(accountId?: string): Promise<void> {
   });
   if (!r.ok) throw new Error('sync failed');
 }
+
+export type SendEmailInput = {
+  accountId: string;
+  toEmail: string;
+  subject: string;
+  html: string;
+  gmailThreadId?: string;
+  inReplyToMessageId?: string;
+};
+
+export async function sendEmail(input: SendEmailInput): Promise<void> {
+  const r = await fetch('/api/outreach/gmail/send', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (!r.ok) {
+    const body = (await r.json().catch(() => ({}))) as { error?: string };
+    throw new Error(body.error ?? 'send failed');
+  }
+}
