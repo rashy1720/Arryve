@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getMailboxes, logout, syncMailbox, type Mailbox, type SessionUser } from './api';
 import { Inbox } from './Inbox';
+import { Sequences } from './Sequences';
 
-type View = 'inbox' | 'mailboxes';
+type View = 'inbox' | 'sequences' | 'mailboxes';
 
 function Mailboxes() {
   const [mailboxes, setMailboxes] = useState<Mailbox[]>([]);
@@ -67,6 +68,7 @@ export function Shell({ user, onSignOut }: { user: SessionUser; onSignOut: () =>
           <span className="font-semibold text-neutral-900">Arryve Outreach</span>
           <nav className="flex items-center gap-1">
             {tab('inbox', 'Inbox')}
+            {tab('sequences', 'Sequences')}
             {tab('mailboxes', 'Mailboxes')}
           </nav>
         </div>
@@ -81,7 +83,7 @@ export function Shell({ user, onSignOut }: { user: SessionUser; onSignOut: () =>
         </div>
       </header>
 
-      {view === 'inbox' ? <Inbox /> : <Mailboxes />}
+      {view === 'inbox' ? <Inbox /> : view === 'sequences' ? <Sequences /> : <Mailboxes />}
     </div>
   );
 }

@@ -94,3 +94,49 @@ export async function sendEmail(input: SendEmailInput): Promise<void> {
     throw new Error(body.error ?? 'send failed');
   }
 }
+
+export type SequenceStepInput = { waitDays: number; subject: string; bodyHtml: string };
+
+export type SequenceSummary = {
+  id: string;
+  name: string;
+  isActive: boolean;
+  gmailAccountId: string;
+  stepCount: number;
+  enrollmentCount: number;
+  steps: { order: number; waitDays: number; subject: string }[];
+};
+
+export async function getSequences(): Promise<SequenceSummary[]> {
+  const r = await fetch('/api/outreach/sequences');
+  if (!r.ok) throw new Error('sequences failed');
+  return (await r.json()).sequences as SequenceSummary[];
+}
+
+export async function createSequence(input: {
+  name: string;
+  gmailAccountId: string;
+  steps: SequenceStepInput[];
+}): Promise<void> {
+  const r = await fetch('/api/outreach/sequences', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (!r.ok) {
+    const body = (await r.json().catch(() => ({}))) as { error?: string };
+    throw new Error(body.error ?? 'create failed');
+  }
+}
+
+export async function enrollInSequence(sequenceId: string, email: string): Promise<void> {
+  const r = await fetch(`/api/outreach/sequences/${encodeURIComponent(sequenceId)}/enroll`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
+  if (!r.ok) {
+    const body = (await r.json().catch(() => ({}))) as { error?: string };
+    throw new Error(body.error ?? 'enroll failed');
+  }
+}
