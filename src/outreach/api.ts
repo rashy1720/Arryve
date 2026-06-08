@@ -17,3 +17,59 @@ export async function getMailboxes(): Promise<Mailbox[]> {
 export async function logout(): Promise<void> {
   await fetch('/api/outreach/auth/logout', { method: 'POST' });
 }
+
+export type ThreadStatus = 'replied' | 'opened' | 'no-reply';
+
+export type ThreadSummary = {
+  gmailThreadId: string;
+  subject: string;
+  participants: string[];
+  status: ThreadStatus;
+  messageCount: number;
+  lastActivityAt: string;
+};
+
+export type ThreadMessage = {
+  id: string;
+  direction: 'OUTBOUND' | 'INBOUND';
+  subject: string;
+  fromEmail: string;
+  toEmail: string;
+  bodyHtml: string | null;
+  bodyText: string | null;
+  sentAt: string | null;
+  receivedAt: string | null;
+  createdAt: string;
+  contact: { id: string; email: string; firstName: string | null; lastName: string | null } | null;
+  events: { type: string; occurredAt: string }[];
+};
+
+export type ThreadFilter = { status?: ThreadStatus; mailboxId?: string; contactId?: string };
+
+export async function getThreads(filter: ThreadFilter = {}): Promise<ThreadSummary[]> {
+  const params = new URLSearchParams();
+  if (filter.status) params.set('status', filter.status);
+  if (filter.mailboxId) params.set('mailboxId', filter.mailboxId);
+  if (filter.contactId) params.set('contactId', filter.contactId);
+  const qs = params.toString();
+  const r = await fetch(`/api/outreach/threads${qs ? `?${qs}` : ''}`);
+  if (!r.ok) throw new Error('threads failed');
+  return (await r.json()).threads as ThreadSummary[];
+}
+
+export async function getThread(
+  gmailThreadId: string,
+): Promise<{ gmailThreadId: string; messages: ThreadMessage[] }> {
+  const r = await fetch(`/api/outreach/threads/${encodeURIComponent(gmailThreadId)}`);
+  if (!r.ok) throw new Error('thread failed');
+  return (await r.json()) as { gmailThreadId: string; messages: ThreadMessage[] };
+}
+
+export async function syncMailbox(accountId?: string): Promise<void> {
+  const r = await fetch('/api/outreach/gmail/sync', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(accountId ? { accountId } : {}),
+  });
+  if (!r.ok) throw new Error('sync failed');
+}
