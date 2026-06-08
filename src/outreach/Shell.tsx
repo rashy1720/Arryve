@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { getMailboxes, logout, syncMailbox, type Mailbox, type SessionUser } from './api';
 import { Inbox } from './Inbox';
 import { Sequences } from './Sequences';
+import { Dashboard } from './Dashboard';
 
-type View = 'inbox' | 'sequences' | 'mailboxes';
+type View = 'dashboard' | 'inbox' | 'sequences' | 'mailboxes';
 
 function Mailboxes() {
   const [mailboxes, setMailboxes] = useState<Mailbox[]>([]);
@@ -48,7 +49,7 @@ function Mailboxes() {
 }
 
 export function Shell({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
-  const [view, setView] = useState<View>('inbox');
+  const [view, setView] = useState<View>('dashboard');
 
   const tab = (v: View, label: string) => (
     <button
@@ -67,6 +68,7 @@ export function Shell({ user, onSignOut }: { user: SessionUser; onSignOut: () =>
         <div className="flex items-center gap-4">
           <span className="font-semibold text-neutral-900">Arryve Outreach</span>
           <nav className="flex items-center gap-1">
+            {tab('dashboard', 'Dashboard')}
             {tab('inbox', 'Inbox')}
             {tab('sequences', 'Sequences')}
             {tab('mailboxes', 'Mailboxes')}
@@ -83,7 +85,15 @@ export function Shell({ user, onSignOut }: { user: SessionUser; onSignOut: () =>
         </div>
       </header>
 
-      {view === 'inbox' ? <Inbox /> : view === 'sequences' ? <Sequences /> : <Mailboxes />}
+      {view === 'dashboard' ? (
+        <Dashboard />
+      ) : view === 'inbox' ? (
+        <Inbox />
+      ) : view === 'sequences' ? (
+        <Sequences />
+      ) : (
+        <Mailboxes />
+      )}
     </div>
   );
 }
