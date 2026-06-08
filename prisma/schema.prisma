@@ -75,6 +75,7 @@ model GmailAccount {
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   messages        EmailMessage[]
+  sequences       Sequence[]
 }
 
 model Prospect {
@@ -169,12 +170,14 @@ model Suppression {
 }
 
 model Sequence {
-  id          String               @id @default(cuid())
-  name        String
-  isActive    Boolean              @default(true)
-  createdAt   DateTime             @default(now())
-  steps       SequenceStep[]
-  enrollments SequenceEnrollment[]
+  id             String               @id @default(cuid())
+  name           String
+  isActive       Boolean              @default(true)
+  gmailAccountId String
+  gmailAccount   GmailAccount         @relation(fields: [gmailAccountId], references: [id])
+  createdAt      DateTime             @default(now())
+  steps          SequenceStep[]
+  enrollments    SequenceEnrollment[]
 }
 
 model SequenceStep {
