@@ -140,3 +140,44 @@ export async function enrollInSequence(sequenceId: string, email: string): Promi
     throw new Error(body.error ?? 'enroll failed');
   }
 }
+
+export type DashboardFunnel = {
+  sent: number;
+  opened: number;
+  clicked: number;
+  replied: number;
+  openRate: number;
+  clickRate: number;
+  replyRate: number;
+};
+
+export type DashboardActivity = {
+  id: string;
+  toEmail: string;
+  name: string | null;
+  subject: string;
+  sentAt: string | null;
+  outcome: 'replied' | 'clicked' | 'opened' | 'delivered';
+};
+
+export type DashboardSequence = {
+  id: string;
+  name: string;
+  enrolled: number;
+  sent: number;
+  replied: number;
+  replyRate: number;
+};
+
+export type Dashboard = {
+  funnel: DashboardFunnel;
+  unsubscribed: number;
+  recent: DashboardActivity[];
+  sequences: DashboardSequence[];
+};
+
+export async function getDashboard(): Promise<Dashboard> {
+  const r = await fetch('/api/outreach/dashboard/stats');
+  if (!r.ok) throw new Error('dashboard failed');
+  return (await r.json()) as Dashboard;
+}
