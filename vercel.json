@@ -7,5 +7,6 @@
       "has": [{ "type": "host", "value": "outreach.tryarryve.com" }],
       "destination": "/outreach.html"
     }
-  ]
+  ],
+  "crons": [{ "path": "/api/outreach/sequences/tick", "schedule": "0 * * * *" }]
 }
