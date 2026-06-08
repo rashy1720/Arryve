@@ -32,6 +32,7 @@ export default defineConfig(({mode}) => {
           onepager: path.resolve(__dirname, 'onepager.html'),
           demoRequest: path.resolve(__dirname, 'demo-request.html'),
           thankYou: path.resolve(__dirname, 'thank-you.html'),
+          outreach: path.resolve(__dirname, 'outreach.html'),
         },
       },
     },
