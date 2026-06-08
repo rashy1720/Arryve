@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum EmailDirection {
+  OUTBOUND
+  INBOUND
+}
+
+enum EmailEventType {
+  DELIVERED
+  OPEN
+  CLICK
+  REPLY
+  BOUNCE
+  COMPLAINT
+  UNSUBSCRIBE
+}
+
+enum GmailAccountStatus {
+  CONNECTED
+  EXPIRED
+  REVOKED
+  ERROR
+}
+
+enum SuppressionReason {
+  UNSUBSCRIBED
+  BOUNCED
+  COMPLAINED
+  MANUAL
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  STOPPED
+}
+
+enum ScheduledSendStatus {
+  PENDING
+  SENT
+  SKIPPED
+  FAILED
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String?
+  createdAt    DateTime       @default(now())
+  gmailAccounts GmailAccount[]
+  prospects    Prospect[]
+}
+
+model GmailAccount {
+  id              String             @id @default(cuid())
+  email           String             @unique
+  ownerId         String
+  owner           AdminUser          @relation(fields: [ownerId], references: [id])
+  refreshTokenEnc String
+  accessToken     String?
+  tokenExpiry     DateTime?
+  scopes          String[]
+  lastHistoryId   String?
+  dailySentCount  Int                @default(0)
+  status          GmailAccountStatus @default(CONNECTED)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  messages        EmailMessage[]
+}
+
+model Prospect {
+  id           String         @id @default(cuid())
+  name         String
+  domain       String?
+  city         String?
+  state        String?
+  stage        String         @default("new")
+  assignedToId String?
+  assignedTo   AdminUser?     @relation(fields: [assignedToId], references: [id])
+  notes        String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  contacts     Contact[]
+  messages     EmailMessage[]
+  enrollments  SequenceEnrollment[]
+  @@index([domain])
+}
+
+model Contact {
+  id          String         @id @default(cuid())
+  prospectId  String
+  prospect    Prospect       @relation(fields: [prospectId], references: [id])
+  firstName   String?
+  lastName    String?
+  email       String         @unique
+  role        String?
+  phone       String?
+  isPrimary   Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  messages    EmailMessage[]
+  enrollments SequenceEnrollment[]
+}
+
+model EmailMessage {
+  id             String         @id @default(cuid())
+  direction      EmailDirection
+  prospectId     String
+  prospect       Prospect       @relation(fields: [prospectId], references: [id])
+  contactId      String
+  contact        Contact        @relation(fields: [contactId], references: [id])
+  gmailAccountId String
+  gmailAccount   GmailAccount   @relation(fields: [gmailAccountId], references: [id])
+  enrollmentId   String?
+  enrollment     SequenceEnrollment? @relation(fields: [enrollmentId], references: [id])
+  gmailMessageId String         @unique
+  gmailThreadId  String
+  subject        String
+  bodyHtml       String
+  bodyText       String
+  fromEmail      String
+  toEmail        String
+  openToken      String?        @unique
+  sentAt         DateTime?
+  receivedAt     DateTime?
+  createdAt      DateTime       @default(now())
+  events         EmailEvent[]
+  trackedLinks   TrackedLink[]
+  @@index([gmailThreadId])
+  @@index([prospectId, direction])
+}
+
+model EmailEvent {
+  id             String         @id @default(cuid())
+  emailMessageId String
+  emailMessage   EmailMessage   @relation(fields: [emailMessageId], references: [id])
+  type           EmailEventType
+  occurredAt     DateTime       @default(now())
+  ipAddress      String?
+  userAgent      String?
+  linkUrl        String?
+  metadata       Json?
+  @@index([emailMessageId, type])
+}
+
+model TrackedLink {
+  id             String       @id @default(cuid())
+  emailMessageId String
+  emailMessage   EmailMessage @relation(fields: [emailMessageId], references: [id])
+  token          String       @unique
+  originalUrl    String
+  createdAt      DateTime     @default(now())
+}
+
+model Suppression {
+  id        String            @id @default(cuid())
+  email     String            @unique
+  reason    SuppressionReason
+  note      String?
+  createdAt DateTime          @default(now())
+}
+
+model Sequence {
+  id          String               @id @default(cuid())
+  name        String
+  isActive    Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  steps       SequenceStep[]
+  enrollments SequenceEnrollment[]
+}
+
+model SequenceStep {
+  id          String   @id @default(cuid())
+  sequenceId  String
+  sequence    Sequence @relation(fields: [sequenceId], references: [id])
+  order       Int
+  waitDays    Int
+  subject     String
+  bodyHtml    String
+  @@unique([sequenceId, order])
+}
+
+model SequenceEnrollment {
+  id           String           @id @default(cuid())
+  sequenceId   String
+  sequence     Sequence         @relation(fields: [sequenceId], references: [id])
+  prospectId   String
+  prospect     Prospect         @relation(fields: [prospectId], references: [id])
+  contactId    String
+  contact      Contact          @relation(fields: [contactId], references: [id])
+  status       EnrollmentStatus @default(ACTIVE)
+  currentStep  Int              @default(0)
+  createdAt    DateTime         @default(now())
+  scheduled    ScheduledSend[]
+  messages     EmailMessage[]
+}
+
+model ScheduledSend {
+  id           String              @id @default(cuid())
+  enrollmentId String
+  enrollment   SequenceEnrollment  @relation(fields: [enrollmentId], references: [id])
+  stepOrder    Int
+  dueAt        DateTime
+  status       ScheduledSendStatus @default(PENDING)
+  createdAt    DateTime            @default(now())
+  @@index([status, dueAt])
+}
