@@ -64,6 +64,11 @@ async function persistMessage(parsed: ParsedMessage, accountId: string, fromHead
       await prisma.emailEvent.create({
         data: { emailMessageId: message.id, type: 'REPLY', occurredAt: parsed.receivedAt ?? new Date() },
       });
+      // A reply ends the drip: stop any active enrollments for this contact.
+      await prisma.sequenceEnrollment.updateMany({
+        where: { contactId: resolved.contactId, status: 'ACTIVE' },
+        data: { status: 'STOPPED' },
+      });
     }
   }
   return true;
