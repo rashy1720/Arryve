@@ -16,6 +16,7 @@ export type SendInput = {
   html: string;
   gmailThreadId?: string | null; // present for replies
   inReplyToMessageId?: string | null; // RFC Message-ID, optional
+  enrollmentId?: string | null; // present for sequence sends
 };
 
 export type SendResult = { messageId: string; gmailMessageId: string; gmailThreadId: string };
@@ -100,6 +101,7 @@ export async function sendEmail(input: SendInput): Promise<SendResult> {
       bodyText: htmlToText(input.html),
       fromEmail: account.email,
       toEmail,
+      enrollmentId: input.enrollmentId ?? null,
       openToken,
       sentAt: new Date(),
     },
