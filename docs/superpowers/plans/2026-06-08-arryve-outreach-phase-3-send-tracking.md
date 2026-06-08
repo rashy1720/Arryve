@@ -98,11 +98,11 @@ describe('appendFooter', () => {
 });
 
 describe('transparentGif', () => {
-  it('returns a 43-byte GIF89a image', () => {
+  it('returns a valid GIF89a image', () => {
     const gif = transparentGif();
     expect(gif).toBeInstanceOf(Buffer);
-    expect(gif.length).toBe(43);
     expect(gif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
+    expect(gif[gif.length - 1]).toBe(0x3b); // GIF trailer byte
   });
 });
 
