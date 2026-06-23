@@ -392,8 +392,7 @@ function HeroSection() {
 
             <FadeIn delay={0.08}>
               <h1 className="font-serif text-[44px] sm:text-[58px] md:text-[76px] lg:text-[92px] font-normal tracking-[-0.025em] leading-[0.98] text-ivory-50 text-balance max-w-[14ch]">
-                A better arrival <br className="hidden md:block" />
-                starts with the <em className="italic font-normal text-ivory-100/95">first call</em>.
+                Answer <em className="italic font-normal text-ivory-100/95">every</em> hotel call
               </h1>
             </FadeIn>
           </div>
@@ -1423,6 +1422,15 @@ function FounderNoteSection() {
 /* ─── Pricing ─── */
 
 function PricingSection() {
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const yearly = billing === "yearly";
+
+  const tiers = [
+    { band: "Up to $1M", sub: "annual revenue", monthly: 400 },
+    { band: "$1M – $2M", sub: "annual revenue", monthly: 600 },
+    { band: "Over $2M", sub: "annual revenue", monthly: 800 },
+  ];
+
   const included = [
     "Up to 2,000 inbound calls / month",
     "24/7 AI front desk coverage",
@@ -1430,77 +1438,135 @@ function PricingSection() {
     "Custom knowledge base setup",
     "Real-time transcripts & analytics",
     "Smart escalation & call transfer",
-    "Dedicated onboarding & support",
+    "Free setup & dedicated onboarding",
   ];
 
   return (
     <section id="pricing" className="bg-ivory-50 min-h-[100svh] flex items-center px-5 sm:px-8 md:px-12 pt-24 pb-24">
       <div className="max-w-6xl mx-auto w-full">
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-14 lg:gap-24 items-center mb-14 md:mb-16">
-          <FadeIn>
-            <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-forest-950/60 mb-8">
-              <span className="h-px w-8 bg-forest-950/40" />
-              Pricing · Property plan
-            </div>
-            <h2 className="font-serif text-[64px] md:text-[88px] lg:text-[104px] font-normal tracking-[-0.03em] leading-[0.94] text-forest-950 mb-4">
-              $1,799
-              <span className="block text-[22px] md:text-[28px] font-sans tracking-normal text-forest-950/55 mt-3">
-                per month · per property
-              </span>
-            </h2>
-            <div className="mt-5 inline-flex items-baseline gap-2.5 rounded-full bg-white border border-forest-950/10 px-4 py-2">
-              <span className="font-serif text-[18px] text-forest-950 tabular-nums">$17,990</span>
-              <span className="text-[12px] text-forest-950/60">/year</span>
-              <span className="text-forest-950/25 mx-0.5">·</span>
-              <span className="text-[11px] uppercase tracking-[0.18em] text-forest-900/85 font-medium">2 months free</span>
-            </div>
-            <p className="font-serif text-[22px] md:text-[26px] text-forest-950/85 leading-[1.22] max-w-[28ch] text-pretty mb-6 mt-8">
-              One plan, per property. No seat pricing, ever.
-            </p>
-            <p className="text-base text-ivory-700 leading-[1.6] max-w-md mb-3 text-pretty">
-              <span className="font-medium text-forest-950/90">$2,500 one-time onboarding</span> — covers PMS integration, voice setup, and your knowledge-base build.
-            </p>
-            <p className="text-base text-ivory-700 leading-[1.6] max-w-md mb-8 text-pretty">
-              Cancel anytime. The first 14 days are a live pilot — keep the PMS sync, test every scenario, and only continue if it's pulling its weight.
-            </p>
-            <a
-              href={BOOK_DEMO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-forest-950 text-ivory-50 px-6 py-3 rounded-full text-sm font-medium hover:bg-forest-900 transition-colors group"
-            >
-              Start a pilot
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </a>
-          </FadeIn>
+        <FadeIn>
+          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-forest-950/60 mb-6">
+            <span className="h-px w-8 bg-forest-950/40" />
+            Pricing · by annual revenue
+          </div>
+          <h2 className="font-serif text-[40px] md:text-[56px] lg:text-[64px] font-normal tracking-[-0.03em] leading-[0.98] text-forest-950 mb-4 max-w-[18ch]">
+            Priced to your property.
+          </h2>
+          <p className="text-base md:text-lg text-ivory-700 leading-[1.6] max-w-xl text-pretty mb-8 md:mb-10">
+            One plan, per property — the price scales with your annual revenue. Free setup, no seat pricing, ever.
+          </p>
+        </FadeIn>
 
-          <FadeIn delay={0.12}>
-            <RoiCalculator />
-          </FadeIn>
-        </div>
-
-        <FadeIn delay={0.2}>
-          <div className="rounded-3xl bg-white border border-ivory-200 p-7 md:p-9">
-            <div className="flex items-baseline justify-between mb-5">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/60 font-medium">
-                Everything's included
-              </div>
-              <div className="text-[11px] text-forest-950/55">
-                Overage: <span className="font-mono text-forest-950/80">$1.25 / call</span> beyond 2,000 — about half a call center's rate.
-              </div>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
-              {included.map((item) => (
-                <div key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-forest-900 mt-0.5 flex-shrink-0" />
-                  <span className="text-[14px] md:text-[15px] text-forest-950/85 leading-snug">
-                    {item}
-                  </span>
-                </div>
+        <FadeIn delay={0.06}>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-forest-950/70">
+              {["Free setup", "14-day free trial", "Cancel anytime"].map((b) => (
+                <span key={b} className="inline-flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-forest-900 flex-shrink-0" />
+                  {b}
+                </span>
               ))}
+            </div>
+            <div className="inline-flex items-center gap-3 self-start sm:self-auto">
+              <div className="inline-flex rounded-full bg-white border border-forest-950/10 p-1">
+                <button
+                  type="button"
+                  onClick={() => setBilling("monthly")}
+                  aria-pressed={!yearly}
+                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors ${!yearly ? "bg-forest-950 text-ivory-50" : "text-forest-950/70 hover:text-forest-950"}`}
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBilling("yearly")}
+                  aria-pressed={yearly}
+                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors ${yearly ? "bg-forest-950 text-ivory-50" : "text-forest-950/70 hover:text-forest-950"}`}
+                >
+                  Yearly
+                </button>
+              </div>
+              <span className="text-[11px] uppercase tracking-[0.16em] text-forest-900/85 font-medium whitespace-nowrap">Yearly: 1 month free</span>
             </div>
           </div>
         </FadeIn>
+
+        <FadeIn delay={0.1}>
+          <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
+            {tiers.map((t) => {
+              const yearlyPrice = t.monthly * 11;
+              const fullYear = t.monthly * 12;
+              return (
+                <div key={t.band} className="rounded-3xl bg-white border border-ivory-200 p-7 md:p-8 flex flex-col">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-forest-950/60 font-medium">
+                    {t.band}
+                  </div>
+                  <div className="text-[12px] text-forest-950/45 mt-1">{t.sub}</div>
+                  <div className="mt-6 flex items-baseline gap-1.5">
+                    <span className="font-serif text-[52px] md:text-[60px] font-normal tracking-[-0.03em] leading-none text-forest-950 tabular-nums">
+                      ${yearly ? yearlyPrice.toLocaleString() : t.monthly}
+                    </span>
+                    <span className="text-[15px] text-forest-950/55">{yearly ? "/yr" : "/mo"}</span>
+                  </div>
+                  <div className="text-[14px] text-forest-950/55 mt-2">per property</div>
+                  {yearly ? (
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] text-forest-950/40 line-through tabular-nums">${fullYear.toLocaleString()}</span>
+                      <span className="inline-flex items-center rounded-full bg-forest-950 text-ivory-50 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-medium tabular-nums">
+                        Save ${t.monthly} · 1 month free
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="mt-4 text-[13px] text-forest-950/55 tabular-nums">
+                      or <span className="text-forest-950/80">${yearlyPrice.toLocaleString()}/yr</span> — <span className="text-forest-900/85 font-medium">1 month free</span>
+                    </div>
+                  )}
+                  <a
+                    href={BOOK_DEMO_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-7 inline-flex items-center justify-center gap-2 rounded-full border border-forest-950/15 px-5 py-2.5 text-sm font-medium text-forest-950 hover:bg-forest-950 hover:text-ivory-50 hover:border-forest-950 transition-colors group"
+                  >
+                    Start free trial
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.14}>
+          <p className="text-[13px] text-forest-950/55 leading-[1.6] max-w-2xl mx-auto text-center text-pretty mt-6">
+            Free setup and a 14-day free trial — keep the PMS sync, test every scenario, and only pay if it's pulling its weight. Cancel anytime.
+          </p>
+        </FadeIn>
+
+        <div className="grid lg:grid-cols-2 gap-5 lg:gap-6 mt-12 md:mt-16 items-start">
+          <FadeIn delay={0.16}>
+            <RoiCalculator />
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <div className="rounded-3xl bg-white border border-ivory-200 p-7 md:p-9 flex flex-col">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/60 font-medium mb-5">
+                Everything's included
+              </div>
+              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
+                {included.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-forest-900 mt-0.5 flex-shrink-0" />
+                    <span className="text-[14px] md:text-[15px] text-forest-950/85 leading-snug">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="text-[11px] text-forest-950/55 mt-6 pt-5 border-t border-ivory-200 leading-[1.5]">
+                Overage: <span className="font-mono text-forest-950/80">$1.25 / call</span> beyond 2,000 — about half a call center's rate.
+              </div>
+            </div>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
@@ -1511,7 +1577,7 @@ function RoiCalculator() {
 
   const monthlyRevenue = Math.round(calls * 30 * 0.33 * 0.15 * 150);
   const monthlyHours = Math.round((calls * 30 * 2.5) / 60);
-  const roi = Math.round(monthlyRevenue / 1799);
+  const roi = Math.round(monthlyRevenue / 400);
 
   return (
     <div className="rounded-3xl bg-white border border-ivory-200 p-7 md:p-9 shadow-[0_40px_120px_-40px_rgba(3,36,30,0.2)]">
@@ -1569,7 +1635,7 @@ function RoiCalculator() {
 
       <div className="pt-5 border-t border-ivory-200 flex items-baseline justify-between">
         <div className="text-[11px] uppercase tracking-[0.22em] text-forest-950/55 font-medium">
-          vs $1,799 / month
+          vs $400 / mo · entry plan
         </div>
         <div className="font-serif text-[22px] md:text-[26px] text-forest-950 tabular-nums">
           ≈ {roi}× <span className="text-forest-950/55 text-[0.6em] align-middle ml-0.5">ROI</span>

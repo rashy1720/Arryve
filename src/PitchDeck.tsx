@@ -526,25 +526,25 @@ function Slide05Market() {
         {/* Hero number */}
         <div className="mt-8 md:mt-10 text-center">
           <div className="font-serif text-[88px] md:text-[152px] lg:text-[192px] font-normal tracking-[-0.045em] leading-[0.85] text-forest-950 tabular-nums">
-            $860M
+            $288M
           </div>
           <div className="mt-3 text-[11px] md:text-[12px] uppercase tracking-[0.24em] text-forest-950/55 font-semibold">
             Annual revenue · US TAM
           </div>
         </div>
 
-        {/* Explicit equation: $21,588/yr × 40,000 hotels = $860M */}
+        {/* Explicit equation: $7,200/yr × 40,000 hotels = $288M */}
         <div className="mt-10 md:mt-12 grid grid-cols-3 gap-3 md:gap-6 max-w-4xl mx-auto items-center">
           {/* Per-hotel annual */}
           <div className="text-center">
             <div className="font-serif text-[28px] md:text-[44px] tabular-nums text-forest-950 leading-none">
-              $21,588
+              $7,200
             </div>
             <div className="mt-2 text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-forest-950/55 font-medium leading-tight">
               per hotel · per year
             </div>
             <div className="mt-1 text-[10px] md:text-[11px] text-forest-950/45 italic tabular-nums">
-              ($1,799/mo × 12)
+              (blended $600/mo × 12)
             </div>
           </div>
 
@@ -579,10 +579,10 @@ function Slide05Market() {
               Year 1 target
             </div>
             <div className="font-serif text-[32px] md:text-[40px] tabular-nums text-forest-950 leading-none mb-2">
-              $2.16M
+              $720K
             </div>
             <div className="text-[11px] uppercase tracking-[0.2em] text-forest-950/60 font-medium tabular-nums">
-              100 hotels × $21,588
+              100 hotels × $7,200
             </div>
           </div>
 
@@ -591,10 +591,10 @@ function Slide05Market() {
               Year 3 target
             </div>
             <div className="font-serif text-[32px] md:text-[40px] tabular-nums text-ivory-50 leading-none mb-2">
-              $22M
+              $7.2M
             </div>
             <div className="text-[11px] uppercase tracking-[0.2em] text-ivory-100/70 font-medium tabular-nums">
-              1,000 hotels × $21,588
+              1,000 hotels × $7,200
             </div>
           </div>
         </div>
@@ -607,9 +607,11 @@ function Slide05Market() {
 
 function Slide06BusinessModel() {
   const rows = [
-    { label: 'Monthly', value: '$1,799 / property' },
-    { label: 'Annual', value: '$17,990 (2 months free)' },
-    { label: 'Onboarding', value: '$2,500 one-time' },
+    { label: 'Up to $1M rev.', value: '$400 / mo' },
+    { label: '$1M–$2M rev.', value: '$600 / mo' },
+    { label: 'Over $2M rev.', value: '$800 / mo' },
+    { label: 'Annual', value: '11 mo — 1 month free' },
+    { label: 'Setup', value: 'Free' },
     { label: 'Overage', value: '$1.25 / call > 2,000 / mo' },
   ];
 
@@ -619,7 +621,7 @@ function Slide06BusinessModel() {
         <SlideNumber n={5} />
         <Eyebrow>Business model</Eyebrow>
         <h2 className="font-serif text-[44px] md:text-[60px] font-normal tracking-[-0.025em] leading-[1.04] text-forest-950 mb-10 text-balance max-w-[22ch]">
-          One plan per property. <em className="italic font-light"><Highlight>~3-month payback.</Highlight></em>
+          One plan per property. <em className="italic font-light"><Highlight>Priced to revenue.</Highlight></em>
         </h2>
 
         <div className="grid md:grid-cols-[1fr_1fr] gap-8 md:gap-12 items-start">
@@ -644,9 +646,9 @@ function Slide06BusinessModel() {
 
           {/* Unit economics */}
           <div className="grid grid-cols-3 gap-4">
-            <FinStat value="$30K" label="LTV (5-yr)" />
+            <FinStat value="~$10K" label="LTV (5-yr)" emphasis />
             <FinStat value="$1.5K" label="CAC" />
-            <FinStat value="~3 mo" label="Payback" emphasis />
+            <FinStat value="~9 mo" label="Payback" />
           </div>
         </div>
 

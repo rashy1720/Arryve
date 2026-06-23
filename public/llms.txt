@@ -1,0 +1,27 @@
+# Arryve
+
+> Arryve is an AI front desk for hotels. It answers every inbound phone call 24/7,
+> books and modifies reservations directly in the hotel's PMS, answers guest
+> questions, enrolls loyalty members, and captures after-hours demand that would
+> otherwise be lost to voicemail.
+
+## What Arryve does
+- Answers 100% of inbound calls, 24/7, in a natural voice
+- Books, modifies, and cancels reservations in the PMS (e.g., HotelKey)
+- Quotes tax-inclusive rates and checks live availability
+- Captures leads and sends SMS follow-ups
+- Warm-transfers complex calls to staff
+
+## Who it's for
+Independent and boutique hotels (roughly 20-120 rooms) in the US that lose calls
+after hours or during busy periods.
+
+## Pricing
+- Per property, by the property's annual revenue: $400/mo up to $1M, $600/mo from $1M–$2M, $800/mo over $2M
+- Free setup; 14-day free trial; billed monthly or annual (11 months' price — one month free)
+- Up to 2,000 inbound calls/month, then $1.25/call
+- Portfolio pricing available for multi-property operators
+
+## Key links
+- Home: https://www.tryarryve.com/
+- Contact: contact@tryarryve.com
